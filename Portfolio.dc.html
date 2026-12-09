@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Glenis Menezes · Product Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:#f3f3f1;color:#0e1424;font-family:'Geist',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+a{color:inherit;text-decoration:none}
+a:hover{color:inherit}
+::selection{background:oklch(0.88 0.07 235)}
+@keyframes wordIn{from{opacity:0;transform:translateY(.35em);filter:blur(6px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 oklch(0.72 0.16 150 / .5)}70%{box-shadow:0 0 0 8px oklch(0.72 0.16 150 / 0)}100%{box-shadow:0 0 0 0 oklch(0.72 0.16 150 / 0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+</style>
+</helmet>
+
+<nav style="position:fixed;top:0;left:0;right:0;z-index:60;padding:14px 16px;pointer-events:none">
+  <div style="max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 8px 8px 18px;border-radius:999px;pointer-events:auto;transition:background .3s, box-shadow .3s, border-color .3s;background:{{ navBg }};box-shadow:{{ navShadow }};border:1px solid {{ navBorder }};backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)">
+    <a href="#" style="display:flex;align-items:center;gap:10px;font-weight:600;font-size:17px;letter-spacing:-.02em">
+      <span style="width:22px;height:22px;border-radius:50%;border:5px solid #0e1424;display:block"></span>
+      <span>Glenis Menezes®</span>
+    </a>
+    <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">
+      <div style="display:flex;gap:2px;padding:4px;border-radius:999px;background:rgba(14,20,36,.04);border:1px solid rgba(14,20,36,.06)">
+        <sc-for list="{{ navItems }}" as="n" hint-placeholder-count="4">
+          <sc-if value="{{ n.on }}">
+            <a href="{{ n.href }}" target="{{ n.target }}" style="padding:8px 14px;border-radius:999px;font-size:14px;background:#fff;box-shadow:0 1px 3px rgba(14,20,36,.12);color:#0e1424">{{ n.label }}</a>
+          </sc-if>
+          <sc-if value="{{ n.off }}">
+            <a href="{{ n.href }}" target="{{ n.target }}" style="padding:8px 14px;border-radius:999px;font-size:14px;color:#5d6373;transition:background .2s,color .2s" style-hover="background:rgba(255,255,255,.8);color:#0e1424">{{ n.label }}</a>
+          </sc-if>
+        </sc-for>
+      </div>
+    </sc-if>
+    <a href="#contato" style="display:flex;align-items:center;gap:10px;background:#0e1424;color:#fff;border-radius:999px;padding:6px 6px 6px 16px;font-size:14px;font-weight:500;transition:transform .25s" style-hover="transform:translateY(-1px)">
+      <span>Vamos conversar</span>
+      <span style="width:28px;height:28px;border-radius:50%;background:#fff;color:#0e1424;display:grid;place-items:center;font-size:14px">↗</span>
+    </a>
+  </div>
+</nav>
+
+<sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+<div data-screen-label="Home">
+
+  <header style="padding:12px">
+    <div onMouseMove="{{ onHeroMove }}" style="position:relative;overflow:hidden;border-radius:32px;background:#fff;min-height:calc(100vh - 24px);display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(14,20,36,.04), 0 30px 80px -40px rgba(14,20,36,.18)">
+      <div style="position:absolute;width:60vw;height:60vw;max-width:820px;max-height:820px;left:-14%;top:12%;border-radius:50%;background:radial-gradient(closest-side, oklch(0.9 0.06 230 / .9), transparent);filter:blur(30px);pointer-events:none"></div>
+      <div style="position:absolute;width:55vw;height:55vw;max-width:760px;max-height:760px;right:-12%;top:20%;border-radius:50%;background:radial-gradient(closest-side, oklch(0.95 0.05 85 / .9), transparent);filter:blur(30px);pointer-events:none"></div>
+      <div ref="{{ glowRef }}" style="position:absolute;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;background:radial-gradient(closest-side, oklch(0.86 0.08 265 / .55), transparent);pointer-events:none;transition:transform .9s cubic-bezier(.2,.7,.2,1), opacity .6s;opacity:0;transform:translate(50vw,40vh)"></div>
+      <div style="position:absolute;inset:0;background-image:radial-gradient(rgba(14,20,36,.07) 1px, transparent 1px);background-size:22px 22px;mask-image:radial-gradient(ellipse at center, #000 10%, transparent 70%);-webkit-mask-image:radial-gradient(ellipse at center, #000 10%, transparent 70%);pointer-events:none"></div>
+
+      <div style="position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:150px 24px 60px;gap:28px">
+        <span style="display:inline-flex;align-items:center;gap:10px;padding:7px 14px 7px 10px;border-radius:999px;background:rgba(255,255,255,.75);border:1px solid rgba(14,20,36,.08);font-size:13px;color:#3a4050;animation:fadeUp .8s both">
+          <span style="width:8px;height:8px;border-radius:50%;background:oklch(0.72 0.16 150);animation:pulse 2s infinite"></span>
+          <span>Product Designer · disponível para novos projetos</span>
+        </span>
+        <h1 style="margin:0;font-weight:500;font-size:clamp(46px, 7.4vw, 116px);line-height:.98;letter-spacing:-.05em;max-width:14ch;text-wrap:balance;animation:fadeUp .9s .1s both">Clareza na complexidade, com {{ rotatingWord }}</h1>
+        <p style="margin:0;max-width:56ch;font-size:clamp(16px, 1.4vw, 19px);line-height:1.55;color:#5d6373;text-wrap:pretty;animation:fadeUp .9s .2s both">Desenho produtos B2B e B2C, de pagamentos a operação. Aqui está a história de cada um: o contexto, a decisão que tomei e o que mudou depois.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:center;animation:fadeUp .9s .3s both">
+          <a href="#catalogo" style="display:flex;align-items:center;gap:28px;background:#0e1424;color:#fff;border-radius:999px;padding:8px 8px 8px 22px;font-size:16px;font-weight:500;box-shadow:0 12px 30px -10px rgba(14,20,36,.5);transition:transform .3s cubic-bezier(.2,.7,.2,1), box-shadow .3s" style-hover="transform:translateY(-2px) scale(1.02);box-shadow:0 18px 40px -12px rgba(14,20,36,.55)">
+            <span>Ver projetos</span>
+            <span style="width:40px;height:40px;border-radius:50%;background:#fff;color:#0e1424;display:grid;place-items:center;font-size:17px">↗</span>
+          </a>
+          <a href="https://drive.google.com/file/d/1Z6rYuM9Hn2eCFpwXyKP2G7SWtJFU28L0/view?usp=sharing" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:10px;padding:16px 22px;border-radius:999px;border:1px solid rgba(14,20,36,.14);background:rgba(255,255,255,.7);font-size:16px;transition:background .2s" style-hover="background:#fff">Currículo <span style="color:#5d6373">↓</span></a>
+        </div>
+      </div>
+
+      <div style="position:relative;padding:0 0 44px">
+        <div style="display:flex;align-items:center;gap:18px;justify-content:center;padding:0 24px;margin-bottom:26px">
+          <span style="height:1px;flex:0 1 160px;background:linear-gradient(90deg, transparent, rgba(14,20,36,.18))"></span>
+          <span style="font-size:14px;color:#5d6373;text-align:center">Produtos que já passaram pela minha mesa</span>
+          <span style="height:1px;flex:0 1 160px;background:linear-gradient(90deg, rgba(14,20,36,.18), transparent)"></span>
+        </div>
+        <div style="overflow:hidden;mask-image:linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);-webkit-mask-image:linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent)">{{ marquee }}</div>
+      </div>
+    </div>
+  </header>
+
+  <section style="max-width:1240px;margin:0 auto;padding:96px 24px 24px">
+    <div data-reveal="1" style="display:grid;grid-template-columns:repeat(auto-fit, minmax(min(100%, 300px), 1fr));gap:14px">
+      <sc-for list="{{ highlights }}" as="h" hint-placeholder-count="3">
+        <a href="{{ h.href }}" style="display:flex;flex-direction:column;gap:40px;background:#fff;border-radius:24px;padding:26px;transition:transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s" style-hover="transform:translateY(-4px);box-shadow:0 24px 50px -30px rgba(14,20,36,.35)">
+          <div style="display:flex;justify-content:space-between;align-items:center;font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#5d6373"><span>{{ h.project }}</span><span>↗</span></div>
+          <div>
+            <div style="font-size:clamp(48px, 5.6vw, 76px);font-weight:500;letter-spacing:-.05em;line-height:1">{{ h.n }}</div>
+            <div style="font-size:15px;color:#5d6373;margin-top:12px;line-height:1.45">{{ h.l }}</div>
+          </div>
+        </a>
+      </sc-for>
+    </div>
+  </section>
+
+  <section style="max-width:1240px;margin:0 auto;padding:96px 24px">
+    <div data-reveal="1" style="display:flex;flex-wrap:wrap;gap:24px 64px">
+      <p style="flex:0 0 200px;margin:6px 0 0;font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#5d6373">Sobre</p>
+      <p style="flex:1 1 520px;margin:0;font-size:clamp(26px, 3.2vw, 44px);line-height:1.18;letter-spacing:-.03em;text-wrap:pretty">Eu desenho um tipo de produto específico: <span style="color:#5d6373">clareza na complexidade.</span> Cada caso carrega o contexto, a decisão que tomei e o que mudou depois.</p>
+    </div>
+  </section>
+
+  <main id="catalogo" style="max-width:1240px;margin:0 auto;padding:40px 24px 40px">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:20px;margin-bottom:28px">
+      <div>
+        <p style="margin:0 0 10px;font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#5d6373">Catálogo · {{ count }} casos</p>
+        <h2 style="margin:0;font-size:clamp(40px, 5vw, 72px);font-weight:500;letter-spacing:-.045em;line-height:1">Projetos</h2>
+      </div>
+      <div style="display:flex;gap:4px;padding:4px;border-radius:999px;background:#fff;border:1px solid rgba(14,20,36,.06)">
+        <sc-for list="{{ filters }}" as="f" hint-placeholder-count="4">
+          <sc-if value="{{ f.on }}">
+            <button onClick="{{ f.pick }}" style="border:0;font:inherit;font-size:14px;padding:9px 16px;border-radius:999px;background:#0e1424;color:#fff;cursor:pointer">{{ f.label }}</button>
+          </sc-if>
+          <sc-if value="{{ f.off }}">
+            <button onClick="{{ f.pick }}" style="border:0;font:inherit;font-size:14px;padding:9px 16px;border-radius:999px;background:transparent;color:#5d6373;cursor:pointer;transition:background .2s" style-hover="background:rgba(14,20,36,.05);color:#0e1424">{{ f.label }}</button>
+          </sc-if>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fill, minmax(min(100%, 340px), 1fr));gap:16px">
+      <sc-for list="{{ cards }}" as="c" hint-placeholder-count="5">
+        <a href="{{ c.href }}" onClick="{{ c.open }}" style="display:flex;flex-direction:column;gap:16px;background:#fff;border-radius:26px;padding:12px;cursor:pointer;animation:fadeUp .5s both;transition:transform .4s cubic-bezier(.2,.7,.2,1), box-shadow .4s" style-hover="transform:translateY(-6px);box-shadow:0 30px 60px -30px rgba(14,20,36,.35)">
+          <div style="position:relative;aspect-ratio:16/11;border-radius:18px;overflow:hidden;background:repeating-linear-gradient(135deg, #eef0f3 0 10px, #e7e9ee 10px 20px);display:grid;place-items:center">
+            <span style="font-family:'Geist Mono',monospace;font-size:12px;color:#5d6373;background:rgba(255,255,255,.8);padding:5px 10px;border-radius:6px">mockup · {{ c.title }}</span>
+            <sc-if value="{{ c.badge }}">
+              <span style="position:absolute;top:12px;left:12px;background:#0e1424;color:#fff;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:500">{{ c.badge }}</span>
+            </sc-if>
+          </div>
+          <div style="padding:0 8px;display:flex;flex-direction:column;gap:8px">
+            <h3 style="margin:0;font-size:22px;font-weight:500;letter-spacing:-.03em">{{ c.title }}</h3>
+            <p style="margin:0;font-size:15px;line-height:1.45;color:#5d6373;text-wrap:pretty">{{ c.sub }}</p>
+          </div>
+          <div style="margin-top:auto;padding:4px 8px 8px;display:flex;align-items:center;justify-content:space-between;gap:12px">
+            <span style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#5d6373">{{ c.meta }}</span>
+            <span style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500">Ver caso <span style="width:30px;height:30px;border-radius:50%;background:#0e1424;color:#fff;display:grid;place-items:center">↗</span></span>
+          </div>
+        </a>
+      </sc-for>
+      <a href="#contato" style="display:flex;flex-direction:column;gap:16px;border-radius:26px;padding:12px;border:1.5px dashed rgba(14,20,36,.25);transition:border-color .3s, background .3s" style-hover="border-color:#0e1424;background:rgba(255,255,255,.5)">
+        <div style="aspect-ratio:16/11;border-radius:18px;border:1px dashed rgba(14,20,36,.2);display:grid;place-items:center;font-size:44px;font-weight:300;color:#5d6373">+</div>
+        <div style="padding:0 8px;display:flex;flex-direction:column;gap:8px">
+          <h3 style="margin:0;font-size:22px;font-weight:500;letter-spacing:-.03em">Seu produto aqui</h3>
+          <p style="margin:0;font-size:15px;line-height:1.45;color:#5d6373">Ainda não tem ficha técnica. Tem um desafio parecido? Me conta e a gente monta o próximo caso.</p>
+        </div>
+        <div style="margin-top:auto;padding:4px 8px 8px;display:flex;justify-content:space-between;align-items:center">
+          <span style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#5d6373">Vaga em aberto</span>
+          <span style="font-size:13px;font-weight:500">Me conta o desafio →</span>
+        </div>
+      </a>
+    </div>
+  </main>
+
+  <section id="colecao" style="max-width:1240px;margin:0 auto;padding:80px 24px 40px">
+    <div data-reveal="1" style="background:#0e1424;color:#fff;border-radius:32px;padding:clamp(28px, 5vw, 64px);position:relative;overflow:hidden">
+      <div style="position:absolute;right:-10%;top:-30%;width:600px;height:600px;border-radius:50%;background:radial-gradient(closest-side, oklch(0.5 0.12 260 / .55), transparent);pointer-events:none"></div>
+      <div style="position:relative">
+        <p style="margin:0 0 14px;font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.65)">Coleção especial</p>
+        <h2 style="margin:0 0 16px;font-size:clamp(44px, 6vw, 88px);font-weight:500;letter-spacing:-.05em;line-height:1">Design System</h2>
+        <p style="margin:0;max-width:50ch;font-size:17px;line-height:1.6;color:rgba(255,255,255,.75)">[uma frase sobre o sistema que você construiu ou manteve]</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(140px, 1fr));gap:12px;margin-top:40px">
+          <div style="aspect-ratio:1;border-radius:18px;background:repeating-linear-gradient(135deg, rgba(255,255,255,.06) 0 10px, rgba(255,255,255,.03) 10px 20px);display:grid;place-items:center;font-family:'Geist Mono',monospace;font-size:11px;color:rgba(255,255,255,.6);transition:transform .4s" style-hover="transform:translateY(-4px) rotate(-1deg)">cores</div>
+          <div style="aspect-ratio:1;border-radius:18px;background:repeating-linear-gradient(135deg, rgba(255,255,255,.06) 0 10px, rgba(255,255,255,.03) 10px 20px);display:grid;place-items:center;font-family:'Geist Mono',monospace;font-size:11px;color:rgba(255,255,255,.6);transition:transform .4s" style-hover="transform:translateY(-4px) rotate(1deg)">tipografia</div>
+          <div style="aspect-ratio:1;border-radius:18px;background:repeating-linear-gradient(135deg, rgba(255,255,255,.06) 0 10px, rgba(255,255,255,.03) 10px 20px);display:grid;place-items:center;font-family:'Geist Mono',monospace;font-size:11px;color:rgba(255,255,255,.6);transition:transform .4s" style-hover="transform:translateY(-4px) rotate(-1deg)">componentes</div>
+          <div style="aspect-ratio:1;border-radius:18px;background:repeating-linear-gradient(135deg, rgba(255,255,255,.06) 0 10px, rgba(255,255,255,.03) 10px 20px);display:grid;place-items:center;font-family:'Geist Mono',monospace;font-size:11px;color:rgba(255,255,255,.6);transition:transform .4s" style-hover="transform:translateY(-4px) rotate(1deg)">padrões</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="como" style="max-width:1240px;margin:0 auto;padding:80px 24px 40px">
+    <p style="margin:0 0 10px;font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#5d6373">O que você leva</p>
+    <h2 style="margin:0 0 32px;font-size:clamp(36px, 4.4vw, 60px);font-weight:500;letter-spacing:-.045em;line-height:1">Como eu penso</h2>
+    <div data-reveal="1" style="display:grid;grid-template-columns:repeat(auto-fit, minmax(min(100%, 280px), 1fr));gap:14px">
+      <div style="background:#fff;border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:56px;transition:transform .35s" style-hover="transform:translateY(-4px)">
+        <span style="font-family:'Geist Mono',monospace;font-size:13px;color:#5d6373">01</span>
+        <div><h3 style="margin:0 0 10px;font-size:22px;font-weight:500;letter-spacing:-.02em">Começo pelo contexto</h3><p style="margin:0;font-size:15px;line-height:1.55;color:#5d6373">Antes de desenhar uma tela, entendo quem usa e o que está em jogo.</p></div>
+      </div>
+      <div style="background:#fff;border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:56px;transition:transform .35s" style-hover="transform:translateY(-4px)">
+        <span style="font-family:'Geist Mono',monospace;font-size:13px;color:#5d6373">02</span>
+        <div><h3 style="margin:0 0 10px;font-size:22px;font-weight:500;letter-spacing:-.02em">IA com critério</h3><p style="margin:0;font-size:15px;line-height:1.55;color:#5d6373">Uso IA para testar rápido, mas a decisão final passa por pessoas e regras.</p></div>
+      </div>
+      <div style="background:#fff;border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:56px;transition:transform .35s" style-hover="transform:translateY(-4px)">
+        <span style="font-family:'Geist Mono',monospace;font-size:13px;color:#5d6373">03</span>
+        <div><h3 style="margin:0 0 10px;font-size:22px;font-weight:500;letter-spacing:-.02em">Clareza na complexidade</h3><p style="margin:0;font-size:15px;line-height:1.55;color:#5d6373">Transformo regras complicadas numa experiência que a pessoa entende sem ajuda.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contato" style="max-width:1240px;margin:0 auto;padding:80px 24px 40px">
+    <div data-reveal="1" style="background:#fff;border-radius:32px;padding:clamp(28px, 5vw, 64px);display:flex;flex-wrap:wrap;gap:40px;align-items:flex-end;position:relative;overflow:hidden">
+      <div style="position:absolute;left:-10%;bottom:-40%;width:640px;height:640px;border-radius:50%;background:radial-gradient(closest-side, oklch(0.9 0.06 230 / .7), transparent);pointer-events:none"></div>
+      <div style="position:relative;flex:1 1 480px">
+        <p style="margin:0 0 14px;font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#5d6373">Checkout</p>
+        <h2 style="margin:0;font-size:clamp(44px, 6.4vw, 96px);font-weight:500;letter-spacing:-.055em;line-height:.95;text-wrap:balance">Tem um problema complexo? Vamos fechar.</h2>
+      </div>
+      <div style="position:relative;flex:1 1 320px;max-width:420px;background:#f6f6f4;border-radius:22px;padding:24px;font-size:15px">
+        <div style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#5d6373;padding-bottom:14px;border-bottom:1px dashed rgba(14,20,36,.2)">Resumo do pedido</div>
+        <div style="display:flex;justify-content:space-between;padding:14px 0 6px;color:#5d6373"><span>Projeto sob medida</span><span>Sob consulta</span></div>
+        <div style="display:flex;justify-content:space-between;padding:6px 0 14px;color:#5d6373"><span>Primeira conversa</span><span>Grátis</span></div>
+        <div style="display:flex;justify-content:space-between;padding-top:14px;border-top:1px dashed rgba(14,20,36,.2);font-weight:600"><span>Total</span><span>Vamos conversar</span></div>
+        <a href="#" style="display:flex;align-items:center;justify-content:space-between;margin-top:20px;background:#0e1424;color:#fff;border-radius:999px;padding:8px 8px 8px 20px;font-weight:500;transition:transform .25s" style-hover="transform:translateY(-2px)">
+          <span>Chamar no WhatsApp</span>
+          <span style="width:36px;height:36px;border-radius:50%;background:#fff;color:#0e1424;display:grid;place-items:center">↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</div>
+</sc-if>
+
+<sc-if value="{{ isProject }}">
+<div data-screen-label="Projeto" style="max-width:1080px;margin:0 auto;padding:0 24px">
+  <div style="padding:140px 0 48px;animation:fadeUp .7s both">
+    <a href="{{ p.backHref }}" style="display:inline-flex;align-items:center;gap:8px;font-size:14px;color:#5d6373;margin-bottom:36px;transition:color .2s" style-hover="color:#0e1424">← {{ p.backLabel }}</a>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px">
+      <sc-if value="{{ p.ai }}"><span style="background:#0e1424;color:#fff;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:500">✦ Com IA</span></sc-if>
+      <sc-for list="{{ p.tags }}" as="t" hint-placeholder-count="3">
+        <span style="border:1px solid rgba(14,20,36,.14);border-radius:999px;padding:6px 12px;font-size:13px;color:#5d6373">{{ t }}</span>
+      </sc-for>
+    </div>
+    <h1 style="margin:0 0 24px;font-size:clamp(48px, 7.6vw, 112px);font-weight:500;letter-spacing:-.055em;line-height:.95;text-wrap:balance">{{ p.title }}</h1>
+    <p style="margin:0;max-width:32ch;font-size:clamp(22px, 2.6vw, 32px);line-height:1.25;letter-spacing:-.025em;color:#5d6373;text-wrap:pretty">{{ p.hook }}</p>
+    <sc-if value="{{ p.status }}"><span style="display:inline-block;margin-top:24px;border:1px solid #0e1424;border-radius:999px;padding:6px 12px;font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase">{{ p.status }}</span></sc-if>
+  </div>
+
+  <sc-if value="{{ p.role }}">
+    <div data-reveal="1" style="background:#fff;border-radius:24px;padding:28px 32px;margin-bottom:16px;display:flex;flex-wrap:wrap;gap:12px 40px">
+      <p style="flex:0 0 140px;margin:4px 0 0;font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#5d6373">Meu papel</p>
+      <p style="flex:1 1 420px;margin:0;font-size:18px;line-height:1.6;text-wrap:pretty">{{ p.role }}</p>
+    </div>
+  </sc-if>
+
+  <div data-reveal="1" style="display:flex;flex-wrap:wrap;gap:16px;margin-bottom:96px">
+    <sc-if value="{{ p.ba }}">
+      <div style="flex:2 1 480px;background:#fff;border-radius:24px;padding:14px;display:flex;flex-direction:column;gap:12px">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:4px 6px 0;font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#5d6373"><span>{{ p.ba.l }}</span><span>{{ p.ba.r }}</span></div>
+        <div style="flex:1;display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <div style="min-height:360px;border-radius:16px;background:repeating-linear-gradient(135deg, #eef0f3 0 10px, #e7e9ee 10px 20px);display:grid;place-items:center;padding:20px;text-align:center;font-family:'Geist Mono',monospace;font-size:12px;color:#5d6373">{{ p.ba.lt }}</div>
+          <div style="min-height:360px;border-radius:16px;background:repeating-linear-gradient(135deg, oklch(0.95 0.03 235) 0 10px, oklch(0.93 0.035 235) 10px 20px);display:grid;place-items:center;padding:20px;text-align:center;font-family:'Geist Mono',monospace;font-size:12px;color:#5d6373">{{ p.ba.rt }}</div>
+        </div>
+      </div>
+    </sc-if>
+    <div style="flex:1 1 300px;display:grid;grid-template-columns:repeat(auto-fit, minmax(150px, 1fr));gap:12px">
+      <sc-for list="{{ p.metrics }}" as="m" hint-placeholder-count="4">
+        <div style="background:#fff;border-radius:20px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;gap:24px;min-height:140px">
+          <div style="font-size:clamp(26px, 2.6vw, 34px);font-weight:500;letter-spacing:-.04em;line-height:1">{{ m.n }}</div>
+          <div style="font-size:13px;line-height:1.4;color:#5d6373">{{ m.l }}</div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <div data-reveal="1" style="display:flex;flex-wrap:wrap;gap:20px 48px;padding:64px 0;border-top:1px solid rgba(14,20,36,.1)">
+    <div style="flex:0 0 220px">
+      <p style="margin:0 0 6px;font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#5d6373">{{ p.context.k }}</p>
+      <p style="margin:0;font-size:17px;font-weight:500">{{ p.context.b }}</p>
+    </div>
+    <div style="flex:1 1 480px">
+      <h2 style="margin:0 0 18px;font-size:clamp(28px, 3.4vw, 44px);font-weight:500;letter-spacing:-.035em;line-height:1.1;text-wrap:balance">{{ p.context.h }}</h2>
+      <p style="margin:0;font-size:17px;line-height:1.7;color:#5d6373;max-width:64ch;text-wrap:pretty">{{ p.context.p }}</p>
+    </div>
+  </div>
+
+  <sc-for list="{{ phases }}" as="ph" hint-placeholder-count="2">
+    <div data-reveal="1" style="margin:48px 0 72px">
+      <h2 style="margin:0 0 22px;font-size:clamp(40px, 5vw, 68px);font-weight:500;letter-spacing:-.05em;line-height:1">{{ ph.title }}</h2>
+      <div style="background:#fff;border-radius:28px;padding:clamp(20px, 3vw, 32px)">
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px">
+          <sc-for list="{{ ph.steps }}" as="s" hint-placeholder-count="3">
+            <sc-if value="{{ s.on }}">
+              <button onClick="{{ s.go }}" style="display:flex;align-items:center;gap:10px;border:1px solid #0e1424;background:#0e1424;color:#fff;border-radius:999px;padding:9px 16px 9px 10px;font:inherit;font-size:14px;cursor:pointer"><span style="width:22px;height:22px;border-radius:50%;background:#fff;color:#0e1424;display:grid;place-items:center;font-size:11px;font-family:'Geist Mono',monospace">{{ s.n }}</span>{{ s.t }}</button>
+            </sc-if>
+            <sc-if value="{{ s.off }}">
+              <button onClick="{{ s.go }}" style="display:flex;align-items:center;gap:10px;border:1px solid rgba(14,20,36,.14);background:transparent;color:#5d6373;border-radius:999px;padding:9px 16px 9px 10px;font:inherit;font-size:14px;cursor:pointer;transition:border-color .2s,color .2s" style-hover="border-color:#0e1424;color:#0e1424"><span style="width:22px;height:22px;border-radius:50%;background:rgba(14,20,36,.06);display:grid;place-items:center;font-size:11px;font-family:'Geist Mono',monospace">{{ s.n }}</span>{{ s.t }}</button>
+            </sc-if>
+          </sc-for>
+        </div>
+        <div style="height:4px;border-radius:4px;background:#efefec;margin-bottom:32px;overflow:hidden">
+          <div style="height:100%;border-radius:4px;background:#0e1424;transition:width .5s cubic-bezier(.2,.7,.2,1);width:{{ ph.progress }}"></div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:20px 40px">
+          <div style="flex:0 0 64px;font-size:56px;font-weight:300;letter-spacing:-.05em;line-height:.9;color:rgba(14,20,36,.25)">{{ ph.activeN }}</div>
+          <div style="flex:1 1 420px">
+            <h3 style="margin:0 0 16px;font-size:clamp(22px, 2.4vw, 30px);font-weight:500;letter-spacing:-.025em">{{ ph.activeT }}</h3>
+            <div style="display:flex;flex-direction:column">
+              <sc-for list="{{ ph.items }}" as="it" hint-placeholder-count="3">
+                <div style="display:flex;gap:14px;padding:12px 0;border-top:1px solid rgba(14,20,36,.08);font-size:16px;line-height:1.6;color:#3a4050"><span style="color:rgba(14,20,36,.35);flex:0 0 auto">→</span><span style="text-wrap:pretty">{{ it }}</span></div>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </sc-for>
+
+  <sc-if value="{{ p.notice }}">
+    <div data-reveal="1" style="background:#fff;border-radius:24px;padding:28px 32px;margin-bottom:72px;display:flex;flex-direction:column;gap:14px;align-items:flex-start">
+      <span style="border:1px solid #0e1424;border-radius:999px;padding:6px 12px;font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase">Sigilo da empresa</span>
+      <p style="margin:0;font-size:16px;line-height:1.6;color:#5d6373;max-width:62ch">{{ p.notice }}</p>
+    </div>
+  </sc-if>
+
+  <div data-reveal="1" style="background:#fff;border-radius:28px;padding:clamp(20px, 3vw, 36px);margin-bottom:72px">
+    <p style="margin:0 0 8px;font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#5d6373">O que melhorou</p>
+    <h2 style="margin:0 0 24px;font-size:clamp(28px, 3.2vw, 40px);font-weight:500;letter-spacing:-.035em">Antes e depois</h2>
+    <sc-for list="{{ p.wins }}" as="w" hint-placeholder-count="4">
+      <div style="display:flex;flex-wrap:wrap;gap:8px 32px;padding:20px 0;border-top:1px solid rgba(14,20,36,.08);transition:background .2s" style-hover="background:rgba(14,20,36,.015)">
+        <div style="flex:1 1 280px;font-size:15px;line-height:1.55;color:#5d6373;text-decoration:line-through;text-decoration-color:rgba(14,20,36,.2)">{{ w.was }}</div>
+        <div style="flex:1.3 1 340px;font-size:16px;line-height:1.55">
+          <span style="display:block;font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:oklch(0.5 0.13 255);margin-bottom:6px">{{ p.winLabel }}</span>{{ w.now }}
+        </div>
+      </div>
+    </sc-for>
+  </div>
+
+  <sc-if value="{{ p.linked }}">
+    <a data-reveal="1" href="{{ p.linked.href }}" style="display:block;background:linear-gradient(120deg, oklch(0.95 0.03 235), oklch(0.97 0.03 85));border-radius:24px;padding:28px 32px;margin-bottom:72px;transition:transform .3s" style-hover="transform:translateY(-3px)">
+      <span style="display:block;margin-bottom:10px;font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#5d6373">Projeto relacionado</span>
+      <strong style="display:block;font-size:28px;font-weight:500;letter-spacing:-.03em;margin-bottom:8px">{{ p.linked.title }} →</strong>
+      <span style="color:#5d6373;line-height:1.5">{{ p.linked.p }}</span>
+    </a>
+  </sc-if>
+
+  <sc-if value="{{ p.aiNote }}">
+    <div data-reveal="1" style="background:#0e1424;color:#fff;border-radius:28px;padding:clamp(24px, 4vw, 44px);margin-bottom:72px;position:relative;overflow:hidden">
+      <div style="position:absolute;right:-15%;top:-40%;width:520px;height:520px;border-radius:50%;background:radial-gradient(closest-side, oklch(0.5 0.12 260 / .6), transparent);pointer-events:none"></div>
+      <div style="position:relative">
+        <span style="background:#fff;color:#0e1424;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:500">✦ Com IA</span>
+        <h2 style="margin:20px 0 8px;font-size:clamp(28px, 3.4vw, 44px);font-weight:500;letter-spacing:-.035em;line-height:1.1;max-width:22ch">{{ p.aiNote.h }}</h2>
+        <div style="display:flex;flex-direction:column;margin-top:16px">
+          <sc-for list="{{ p.aiNote.items }}" as="ai" hint-placeholder-count="4">
+            <div style="display:flex;gap:14px;padding:14px 0;border-top:1px solid rgba(255,255,255,.12);font-size:15px;line-height:1.6;color:rgba(255,255,255,.82)"><span style="color:rgba(255,255,255,.4)">✦</span><span>{{ ai }}</span></div>
+          </sc-for>
+        </div>
+        <p style="margin:16px 0 0;font-size:16px;line-height:1.6;color:rgba(255,255,255,.7);max-width:62ch">{{ p.aiNote.p }}</p>
+      </div>
+    </div>
+  </sc-if>
+
+  <div data-reveal="1" style="display:flex;flex-wrap:wrap;gap:20px 48px;padding:64px 0;border-top:1px solid rgba(14,20,36,.1)">
+    <div style="flex:0 0 220px">
+      <p style="margin:0 0 6px;font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#5d6373">Bastidores</p>
+      <p style="margin:0;font-size:17px;font-weight:500">{{ p.behind.b }}</p>
+    </div>
+    <div style="flex:1 1 480px;display:flex;flex-direction:column;gap:40px">
+      <sc-for list="{{ p.behind.items }}" as="bi" hint-placeholder-count="1">
+        <div>
+          <h2 style="margin:0 0 16px;font-size:clamp(26px, 3vw, 38px);font-weight:500;letter-spacing:-.035em;line-height:1.12;text-wrap:balance">{{ bi.h }}</h2>
+          <p style="margin:0;font-size:17px;line-height:1.7;color:#5d6373;max-width:64ch;text-wrap:pretty">{{ bi.p }}</p>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(min(100%, 280px), 1fr));gap:12px;margin:24px 0 16px">
+    <sc-for list="{{ p.next }}" as="nx" hint-placeholder-count="2">
+      <a href="{{ nx.href }}" style="display:flex;flex-direction:column;gap:10px;background:#fff;border-radius:24px;padding:26px;transition:transform .3s, box-shadow .3s" style-hover="transform:translateY(-3px);box-shadow:0 24px 50px -30px rgba(14,20,36,.35)">
+        <span style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#5d6373">{{ nx.label }}</span>
+        <strong style="font-size:24px;font-weight:500;letter-spacing:-.03em">{{ nx.title }}</strong>
+      </a>
+    </sc-for>
+  </div>
+
+  <div data-reveal="1" style="background:#0e1424;color:#fff;border-radius:32px;padding:clamp(28px, 5vw, 56px);margin:0 0 40px">
+    <p style="margin:0 0 14px;font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.65)">Gostou do que viu?</p>
+    <h2 style="margin:0 0 32px;font-size:clamp(38px, 5.4vw, 76px);font-weight:500;letter-spacing:-.05em;line-height:1;max-width:16ch">Tem um desafio parecido? Vamos conversar.</h2>
+    <div style="display:flex;flex-wrap:wrap;gap:12px">
+      <a href="#" style="display:flex;align-items:center;gap:20px;background:#fff;color:#0e1424;border-radius:999px;padding:7px 7px 7px 20px;font-weight:500;transition:transform .25s" style-hover="transform:translateY(-2px)">Chamar no WhatsApp <span style="width:36px;height:36px;border-radius:50%;background:#0e1424;color:#fff;display:grid;place-items:center">↗</span></a>
+      <a href="#catalogo" style="display:flex;align-items:center;padding:14px 20px;border-radius:999px;border:1px solid rgba(255,255,255,.35);color:#fff;transition:background .2s" style-hover="background:rgba(255,255,255,.08)">Ver outros projetos</a>
+    </div>
+  </div>
+</div>
+</sc-if>
+
+<footer style="max-width:1240px;margin:0 auto;padding:40px 24px 48px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;font-size:14px;color:#5d6373">
+  <span>Glenis Menezes® · Product Designer</span>
+  <a href="#" style="color:#5d6373" style-hover="color:#0e1424">Voltar ao topo ↑</a>
+</footer>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;rotateWords&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Hero&quot;},&quot;cursorGlow&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Hero&quot;},&quot;cardExpand&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Catálogo&quot;}}">
+const PROJECTS = [
+  { id:'projeto', title:'Onboarding com IA', cats:['B2B','IA'], ai:true, badge:'✦ Com IA',
+    sub:'Um cadastro que parece uma conversa, não um formulário.', meta:'Cadastro · Infoprodutor',
+    hook:'Do formulário que ninguém entendia à conversa que se completa em minutos.',
+    tags:['Onboarding','Cadastro'], backHref:'#catalogo', backLabel:'Voltar ao catálogo',
+    role:'Líder do projeto. Conduzi do discovery à entrega, com responsabilidade direta pela pesquisa, pelos fluxos, pela construção com IA e pela conversa com gerência, jurídico e compliance.',
+    ba:{l:'Antes',r:'Depois',lt:'Tela antes',rt:'Tela depois'},
+    metrics:[{n:'3–5 min',l:'tempo estimado de cadastro (proposta)'},{n:'8 min',l:'fluxo atual, no máximo'},{n:'15 min',l:'fluxo anterior'},{n:'Aprovado',l:'pausado antes da implementação'}],
+    context:{k:'01 · Contexto',b:'Quem usa',h:'Um infoprodutor precisava de boleto parcelado no checkout.',p:'Para oferecer boleto parcelado, o infoprodutor precisava se cadastrar na plataforma. O cadastro antigo era um formulário único e longo, defasado, com campos que quase ninguém usava. As pessoas copiavam e colavam a mesma informação sem entender o que pediam, e o parcelamento era lido de forma errada: quem marcava 12 achava que estava liberando até 12 parcelas, mas estava definindo que o produto só podia ser vendido em 12. No celular, o layout dava zoom e muita gente precisava ir até um computador.'},
+    phases:[
+      {title:'Discovery',steps:[
+        {t:'Entender quem usa e onde trava',items:['Shadowing com pessoas que nunca tinham usado a plataforma.','Shadowing em eventos com infoprodutores, perto da equipe de captação.','Observação de dispositivos: o mobile obrigava parte dos usuários a ir ao computador.','Análise de transcrições e gravações com IA, para encontrar padrões.','Conversas com jurídico e compliance, para mapear o que era obrigatório.']},
+        {t:'Definir o problema e o caminho',items:['Mapa de problemas: parcelamento ambíguo, formulário defasado e responsividade.','Funil de decisão com cerca de 14 variações de fluxo, reduzidas a 3 e depois a 2 favoritos.','Os favoritos tinham os mesmos passos e diferiam no início, por regra de negócio.']},
+        {t:'Validar com pessoas e com a empresa',items:['Testes de usabilidade com grupos de pessoas.','Simulação interna para medir o tempo de cadastro.','Validação com gerência, jurídico e compliance.']}]},
+      {title:'Delivery',steps:[
+        {t:'Prototipar com IA',items:['Protótipos rápidos com IA para testar os caminhos antes de construir.','Reorganização das etapas que estavam confusas, com uma pergunta por tela.','Testes de cada variação do funil, comparando clareza, repetição e regras de negócio.']},
+        {t:'Construir com IA',items:['Módulo construído com Claude Design e Claude Code, do protótipo ao código.','Lógica do funil técnico: a sequência de etapas e as regras entre elas.','Verificação de CNPJ com birôs de crédito, para reduzir fraude.']},
+        {t:'Features entregues',items:['Funil montado conforme o tipo de produto: curso, mentoria, evento, assinatura ou consultoria, com campos próprios para cada um.','Leitura clara do parcelamento, sem o erro de entender 12 como "até 12 parcelas".','IA que lê o material pronto e pré-preenche o cadastro, com opção de editar ou começar do zero.','Cadastro pensado para o celular, sem zoom e sem depender de computador.']},
+        {t:'Entrega e impacto',items:['Fluxo aprovado e pausado antes da implementação, por causa do projeto de antecipação.','Tempo estimado de cadastro: de 3 a 5 minutos, contra até 8 minutos no fluxo atual e 15 no anterior.','Resultado de teste e simulação, não de produção.']}]}],
+    notice:'Este projeto envolve informações internas da empresa, por isso não é possível mostrar telas ou protótipos aqui. O processo está descrito nas etapas acima.',
+    winLabel:'O que eu fiz',
+    wins:[
+      {was:'Formulário único e longo, com campos que as pessoas preenchiam sem entender.',now:'Uma pergunta por tela, com progresso visível e campos que aparecem só quando fazem sentido.'},
+      {was:'Parcelamento lido de forma errada: marcar 12 era entendido como “até 12 parcelas”.',now:'Ramificação por formato de produto, com a legenda explicando o que cada escolha define.'},
+      {was:'No celular, o layout dava zoom e as pessoas se perdiam, e parte delas precisava ir ao computador.',now:'Cadastro pensado para o celular, sem depender de computador.'},
+      {was:'Digitação repetida, com campos copiados e colados sem entendimento.',now:'A IA lê o material do produto e pré-preenche o cadastro para revisão, com opção de editar ou começar do zero.'},
+      {was:'Até 15 minutos no fluxo anterior e até 8 no atual.',now:'Proposta de 3 a 5 minutos, estimada em simulação e testes com grupos. Ainda não está em produção.'}],
+    aiNote:{h:'Onde a IA entrou, do discovery à construção.',items:['Pesquisa: transcrição e análise das sessões de usabilidade com o Copilot, para encontrar padrões nas dificuldades.','Protótipos: testes rápidos de fluxos antes de construir, o que tornou possível comparar cerca de 14 variações.','Construção: o módulo foi feito com Claude Design e Claude Code, do protótipo ao código.','No produto: a IA lê o material do infoprodutor e pré-preenche o cadastro.'],p:'O ganho principal foi de velocidade de teste: testar, errar e consertar rápido, sem esperar ciclos longos. Foi isso que me deu segurança para aplicar IA em todas as etapas do meu trabalho.'},
+    behind:{b:'O que eu aprendi',items:[
+      {h:'Testar mais rápido mudou a forma como eu trabalho.',p:'Com a IA, consegui testar os fluxos muito mais rápido. Foi isso que tornou possível chegar a cerca de 14 variações e comparar caminhos sem esperar ciclos longos. Testar rápido, errar rápido e consertar rápido virou a base do meu processo, e foi o que me deu segurança para aplicar IA em todas as etapas do meu trabalho.'},
+      {h:'Liderar um projeto com muitas áreas exige conversa constante.',p:'Reuni jurídico, onboarding, pós-venda e desenvolvimento para entender o que era possível, o que era difícil e o que cada área precisava. Quando o projeto saiu do rumo, sentei com os dois gerentes para entender a visão de negócio do módulo e alinhar o caminho. Depois dessa conversa, o fechamento levou dias, o que só foi possível pela velocidade que a IA dava ao processo.'}]},
+    next:[{href:'#catalogo',label:'← Anterior',title:'Voltar ao catálogo'},{href:'#fdic',label:'Próximo →',title:'FDIC'}] },
+
+  { id:'fdic', title:'FDIC', fullTitle:'FDIC / antecipação de recebíveis', cats:['B2B'],
+    sub:'Antecipar o próprio dinheiro em até 24 horas, sem depender de um gerente.', meta:'Antecipação · Carteira',
+    hook:'Do pedido manual de dois a três dias à antecipação em até 24 horas.',
+    tags:['Antecipação','Carteira'], backHref:'#catalogo', backLabel:'Voltar ao catálogo',
+    role:'Conduzi o produto da antecipação e da carteira, do discovery à entrega. Fiz as conversas com gerentes de conta, diretoria, CEO e financeiro, e traduzi as regras do fundo em um fluxo simples.',
+    ba:{l:'Antes',r:'Depois',lt:'Extrato antigo',rt:'Extrato novo'},
+    metrics:[{n:'24h',l:'prazo máximo, antes de 2 a 3 dias'},{n:'4',l:'etapas no máximo, antes eram 8'},{n:'3',l:'cliques para antecipar tudo'},{n:'Líquido',l:'valor mostrado desde o início'}],
+    context:{k:'Contexto',b:'Como era antes',h:'Antecipar era um processo manual, que dependia de um gerente de conta.',p:'O infoprodutor pedia a antecipação ao gerente, e a própria empresa calculava o valor, porque ele não via quanto ia receber. Era um processo de dois a três dias, que a equipe interna carregava do início ao fim. Com o fundo de crédito, a ideia foi levar a antecipação para dentro da plataforma, de forma automática e para todos, com autonomia para decidir. A taxa varia conforme o tipo de conta e de cliente.'},
+    phases:[
+      {title:'Discovery',steps:[
+        {t:'Ouvir quem atendia',items:['Reuniões com atendimento e gerentes de conta, para entender dúvidas, reclamações e como o cliente lia o próprio dinheiro.','Reclamações recorrentes sobre taxas: o cliente se perdia entre o valor bruto e o que realmente recebia.','Conversas com marketing e B2B para entender a demanda de quem antecipava.']},
+        {t:'Alinhar regra e visão de negócio',items:['Diretoria financeira explicou a lógica do fundo e as regras de trabalho com o banco.','Conversas com o CEO sobre o fluxo, que ainda seguia uma lógica de empréstimo, com muitas etapas.','Decisão de tratar tudo como líquido, aceita sem resistência pelas áreas.']},
+        {t:'Estudar o FDIC a fundo',items:['Estudo dos tipos de fundo e das regras da empresa e do banco.','Cruzamento de informações e das reclamações do CEO, para ver o que encaixava.','Entendimento do porquê de cada regra, para conseguir explicá-las na tela.']}]},
+      {title:'Delivery · Antecipação',steps:[
+        {t:'Versões do extrato',items:['Primeira versão: um extrato denso e congelado, por causa de uma regra anterior. Era só uma tabela.','Segunda versão: mais interativa, com valores descritos e um gráfico da retenção.','Teste de parcelas detalhadas, pedido pelos gerentes de conta, que não seguiu por regras de negócio.','Versão final: o resumo com exemplos dentro do extrato, explicando os potinhos.']},
+        {t:'Fluxo em etapas',items:['Saída da lógica de empréstimo para uma lógica parecida com a do Pix.','De oito etapas para no máximo quatro.','Três cliques quando a pessoa antecipa tudo.']},
+        {t:'Confirmação e recebimento',items:['Valor líquido em destaque, com taxas e datas da operação logo abaixo.','Confirmação ao final e o dinheiro cai na conta.','Fluxo aprovado e adotado, que é o atual da plataforma.']}]}],
+    linked:{href:'#carteira',title:'Carteira',p:'O extrato e o saque foram refeitos junto com a antecipação. Veja o que mudou na carteira.'},
+    winLabel:'O que eu fiz',
+    wins:[
+      {was:'Antecipação manual, feita pelo time interno por meio do gerente de conta.',now:'Fluxo automático dentro da plataforma, para todos os clientes, com autonomia para decidir.'},
+      {was:'Na tela, o valor bruto. O líquido só aparecia quando o dinheiro caía, o que gerava confusão.',now:'Valor líquido em destaque desde o início, com taxas e datas da operação logo abaixo.'},
+      {was:'Oito etapas, com lógica de empréstimo.',now:'Até quatro etapas, com lógica parecida com a do Pix. Três cliques para antecipar tudo.'},
+      {was:'Dois a três dias para o dinheiro cair.',now:'Até 24 horas.'},
+      {was:'Os potinhos (o dinheiro retido para as obrigações da operação) eram difíceis de entender.',now:'Resumo com exemplos dentro do extrato, depois de várias versões testadas.'}],
+    behind:{b:'Voltar um passo para dar cinco',items:[
+      {h:'Eu parei tudo para entender o FDIC antes de propor o próximo passo.',p:'O fluxo estava pensado como empréstimo, porque ninguém enxergava outra forma. Estudei as regras da empresa e do banco e entendi o porquê de cada uma. Com isso, propus um fluxo parecido com o do Pix, e a proposta foi aprovada. A parte mais difícil foi explicar os potinhos, o dinheiro retido para as obrigações da operação, e a resposta foi um resumo com exemplos dentro do extrato.'}]},
+    next:[{href:'#catalogo',label:'← Anterior',title:'Voltar ao catálogo'},{href:'#checkout',label:'Próximo →',title:'Checkout'}] },
+
+  { id:'carteira', title:'Carteira', cats:['B2C'],
+    sub:'Um extrato que cabe no celular e um saque que acompanha o novo fluxo.', meta:'Extrato · Saque',
+    hook:'Um extrato que cabe no celular e um saque que acompanha o novo fluxo.',
+    tags:['Carteira','Saque','Extrato','B2C'], backHref:'#fdic', backLabel:'Voltar ao FDIC / antecipação',
+    metrics:[{n:'Sem',l:'rolagem horizontal no extrato'},{n:'Valor + data',l:'visíveis no extrato'},{n:'Celular',l:'extrato responsivo, sem arrastar a tela'},{n:'Saque',l:'alinhado ao novo fluxo de antecipação'}],
+    context:{k:'Contexto',b:'Como era antes',h:'O extrato era uma tabela que não funcionava no celular.',p:'A carteira tinha saque e extrato, mas nada era responsivo. No celular, era preciso arrastar a tela para ver os valores, e a tabela cortava a informação mais importante, porque ou se via a movimentação sem o valor, ou o valor sem saber a que ela se referia. Algumas funções se repetiam, e o conjunto parecia precário.'},
+    phases:[
+      {title:'Delivery',steps:[
+        {t:'Extrato responsivo',items:['Antes: tabela com rolagem horizontal, que cortava os valores e não funcionava bem no celular.','Depois: sem rolagem, com as informações e as datas à mostra.','Refeito junto com a antecipação, porque o novo fluxo também mudou a forma como o dinheiro aparece.']},
+        {t:'Saque atualizado',items:['O saque foi atualizado junto com o novo fluxo de antecipação.','[Detalhar como era antes e o que mudou.]']},
+        {t:'Limpeza da carteira',items:['Funções redundantes foram removidas.','O módulo foi atualizado junto com a responsividade.']}]}],
+    winLabel:'O que eu fiz',
+    wins:[
+      {was:'Tabela com rolagem horizontal, que cortava os valores e não funcionava no celular.',now:'Extrato responsivo, sem arrastar a tela, com valores e datas à mostra.'},
+      {was:'Movimentação sem o valor, ou valor sem saber a qual movimentação ele se referia.',now:'Nome da movimentação e valor passaram a aparecer juntos.'},
+      {was:'Funções que se repetiam na carteira.',now:'Funções redundantes removidas.'}],
+    linked:{href:'#fdic',title:'FDIC / antecipação de recebíveis',p:'A carteira foi refeita junto com a antecipação. Veja o fluxo completo no projeto principal.'},
+    behind:{b:'Refeita junto com a antecipação',items:[{h:'O novo fluxo mudou a forma como o dinheiro aparece, então a carteira mudou junto.',p:'Extrato e saque foram refeitos no mesmo ciclo da antecipação, para que a pessoa enxergue valor, data e movimentação juntos, no celular, sem arrastar a tela.'}]},
+    next:[{href:'#fdic',label:'← Anterior',title:'FDIC'},{href:'#omni',label:'Próximo →',title:'Omnichannel'}] },
+
+  { id:'omni', title:'Omnichannel', cats:['B2B'],
+    sub:'Um atendimento multicanal que o operador controla e a diretoria mede.', meta:'Operação · B2B',
+    hook:'Um atendimento multicanal que o operador controla e a diretoria consegue medir.',
+    tags:['Omnichannel','MVP','B2B','Operação'], status:'Proposta aprovada · não implementada', backHref:'#catalogo', backLabel:'Voltar ao catálogo',
+    role:'Desenhei o MVP do Omnichannel, do shadowing com operadores até a proposta aprovada. Conduzi as conversas com a diretoria e propus o meio-termo entre volume de atendimento e a rotina de quem atende.',
+    ba:{l:'Hoje',r:'Proposta',lt:'Atendimento separado por tipo, com quatro planilhas de metas',rt:'Multicanal, com metas visíveis e controle de disponibilidade'},
+    metrics:[{n:'4 → 1',l:'fontes de meta, na proposta'},{n:'10+',l:'atendentes por líder, sem consulta manual'},{n:'Sua escolha',l:'receber ligações: disponível ou offline'},{n:'Rastreado',l:'tempo e atividade visíveis à diretoria'}],
+    context:{k:'Contexto',b:'Como era antes',h:'Cada tipo de atendente tinha seu canal, e as metas dependiam do líder.',p:'Os atendentes eram separados por tipo, e cada um atendia por um canal diferente. A operação rodava no Scriptcase, um sistema legado. Para saber a própria meta, o operador precisava pedir ao líder, que abria quatro planilhas e fazia tudo na mão, com pelo menos dez atendentes por líder. E o trabalho era complexo: chips que podiam ser queimados pelas regras da Meta, categorias de mensagem com custos diferentes e o cuidado para não parecer fraude.'},
+    phases:[
+      {title:'Discovery',steps:[
+        {t:'Ver a operação de perto',items:['Shadowing com operadores, para entender como trabalhavam de verdade, com áudios, testes de estratégia e troca de canais.','Mapeamento dos riscos do dia a dia: chip que pode ser queimado por regras da Meta, categorias de mensagem que custam de 2 a 15 centavos a mais, e cuidados para não parecer fraude.','Levantamento das ferramentas usadas: o Scriptcase legado e as quatro planilhas de metas.']},
+        {t:'Entender os conflitos',items:['Diretoria focada em volume de atendimento, para pegar mais dinheiro.','Operadores que perdiam o fio da conversa quando uma ligação chegava no meio de um áudio ou de um teste.','Decisão de tratar o operador como usuário principal, porque é ele quem usa a plataforma todos os dias.']}]},
+      {title:'Delivery',steps:[
+        {t:'Definir o MVP',items:['Sair do Scriptcase e criar uma base própria, com as funções que realmente importam.','Todos os atendentes em um atendimento multicanal, por mensagem, telefone e WhatsApp, em vez de separados por tipo.','Metas visíveis para o operador, sem depender do líder abrir quatro planilhas.']},
+        {t:'Desenhar o meio-termo',items:['Botão de disponível e offline, para o operador controlar quando recebe ligações.','Tudo rastreado, com uma meta diária de tempo disponível para atender à operação.','Acompanhamento dos chips como parte da plataforma, e não como iniciativa isolada.']},
+        {t:'O que foi entregue',items:['MVP aprovado pela diretoria e pela operação.','Não foi implementado: o resultado é uma proposta com impacto estimado.']}]}],
+    winLabel:'O que propus',
+    wins:[
+      {was:'Atendentes separados por tipo, cada um com o próprio canal.',now:'Atendimento multicanal: qualquer atendente pode atender por mensagem, telefone ou WhatsApp.'},
+      {was:'Operação no Scriptcase, um sistema legado difícil de evoluir.',now:'Base própria, com as funções que realmente importam.'},
+      {was:'O líder abria quatro planilhas diferentes para montar as metas de cada operador.',now:'Metas visíveis para o próprio operador, sem consulta manual.'},
+      {was:'Ligação chegando no meio de um áudio ou de um teste de estratégia.',now:'Botão de disponível e offline, com tempo diário rastreado para a diretoria. Aprovado no MVP.'}],
+    behind:{b:'O conflito que o shadowing resolveu',items:[
+      {h:'Quando o operador deixa de ser um número e vira o usuário principal, a conversa muda.',p:'A diretoria queria atendimento máximo, e isso era legítimo. Mas o shadowing mostrou que, sem controle sobre o próprio tempo, o operador perdia a conversa atual para qualquer ligação. Com a proposta de disponível e offline, combinada com a meta diária rastreada, a operação ganhou volume sem perder a qualidade do atendimento.'}]},
+    next:[{href:'#carteira',label:'← Anterior',title:'Carteira'},{href:'#checkout',label:'Próximo →',title:'Checkout'}] },
+
+  { id:'checkout', title:'Checkout', cats:['B2C'], badge:'Maior escala',
+    sub:'Um checkout que só pede mais quando há sinal de fraude.', meta:'Pagamentos · Fraude',
+    hook:'Um checkout que só pede mais quando há sinal de fraude.',
+    tags:['Checkout','Pagamentos','Fraude'], backHref:'#catalogo', backLabel:'Voltar ao catálogo',
+    role:'Refiz o checkout inteiro: análise do fluxo atual, redesenho das etapas, fluxo de fraude e mensagens de erro. Fiz a análise de dados no PostHog junto com os desenvolvedores.',
+    ba:{l:'Antes',r:'Depois',lt:'Checkout antigo, com logo e comunicação defasados',rt:'Checkout novo, com etapas condicionais'},
+    metrics:[{n:'900 → 100',l:'fraudes por lançamento, cerca de 89% a menos'},{n:'~1 min',l:'compra no fluxo rápido'},{n:'Produção',l:'resultado medido no PostHog'},{n:'Claro',l:'caminho para cada erro'}],
+    context:{k:'Contexto',b:'Como era antes',h:'Um checkout visualmente defasado, em que todo mundo passava por todas as etapas.',p:'O checkout estava desatualizado: logo antigo, comunicação que já não era usada e um fluxo de fraude espalhado pelo caminho. O fluxo era completo, mas tratava todas as compras do mesmo jeito. Cada pessoa passava por todas as etapas, mesmo quando a maioria não precisava delas.'},
+    phases:[
+      {title:'Discovery',steps:[
+        {t:'Mapear o fluxo atual',items:['Análise do as-is: todas as etapas e todas as condições (os "ifs") do checkout.','Identificação de que todo mundo passava por todos os caminhos, mesmo quando não precisava.']},
+        {t:'Medir o comportamento',items:['Análise no PostHog, com dashboard construído junto com os desenvolvedores.','Mapeamento do volume de fraudes por lançamento antes da mudança.']}]},
+      {title:'Delivery',steps:[
+        {t:'Redesenhar o fluxo',items:['Etapas extras passaram a aparecer só quando havia sinal de fraude.','Quem não apresentava sinal seguia um caminho rápido, em cerca de um minuto.','Passos como documento e comprovante só entram quando necessários.']},
+        {t:'Refazer a comunicação',items:['Mensagens de erro reescritas: dizem qual etapa falhou e o que a pessoa pode fazer.','Botões que levam ao caminho certo: atendimento, portal de negociação ou atendimento para processos judiciais.','Aviso claro quando a próxima ação é da própria empresa, como em casos de bloqueio.']},
+        {t:'Entrar em produção',items:['Checkout novo no ar há bastante tempo.','De cerca de 900 fraudes por lançamento para cerca de 100, medido em produção.']}]}],
+    winLabel:'O que eu fiz',
+    wins:[
+      {was:'Todo mundo passava por todas as etapas, mesmo sem precisar.',now:'Caminho rápido para a maioria, com etapas extras só quando há sinal de fraude.'},
+      {was:'Fraude espalhada pelo fluxo, difícil de controlar.',now:'Fluxo de fraude amarrado: a pessoa fica na etapa até resolvê-la.'},
+      {was:'Mensagens genéricas, como “houve divergência”, sem dizer o que fazer.',now:'Mensagem que diz qual etapa falhou e o que a pessoa pode fazer.'},
+      {was:'Sem caminho para resolver: a pessoa ficava perdida.',now:'Botões para o atendimento, o portal de negociação ou o atendimento judicial. Quando a ação é da empresa, a mensagem avisa que a equipe entra em contato.'},
+      {was:'Logo antigo e comunicação que já não era usada.',now:'Checkout refeito por inteiro, com identidade e comunicação atuais.'}],
+    behind:{b:'O que a análise do as-is mudou',items:[
+      {h:'Olhar para cada "if" mostrou que a maior parte das etapas não era para todo mundo.',p:'Mapear o fluxo inteiro, em vez de olhar tela por tela, revelou que a fraude era o que realmente pedia etapas extras. Com isso, a experiência virou um caminho rápido para a maioria e um caminho de verificação só para quem precisava.'}]},
+    next:[{href:'#omni',label:'← Anterior',title:'Omnichannel'},{href:'#catalogo',label:'Próximo →',title:'Voltar ao catálogo'}] }
+];
+
+const WORDS = ['IA no processo.', 'contexto.', 'critério.'];
+const AREAS = ['Pagamentos', 'Antecipação de recebíveis', 'Onboarding com IA', 'Prevenção a fraude', 'Atendimento multicanal', 'Carteira digital', 'Design System', 'B2B · B2C'];
+const NAV = [
+  {label:'Projetos', href:'#catalogo', id:'catalogo'},
+  {label:'Coleção', href:'#colecao', id:'colecao'},
+  {label:'Como eu penso', href:'#como', id:'como'},
+  {label:'Currículo', href:'https://drive.google.com/file/d/1Z6rYuM9Hn2eCFpwXyKP2G7SWtJFU28L0/view?usp=sharing', id:'cv', target:'_blank'}
+];
+
+class Component extends DCLogic {
+  state = { route: 'home', filter: 'Todos', wordI: 0, steps: {}, active: '', scrolled: false, w: typeof window !== 'undefined' ? window.innerWidth : 1200 };
+  glowRef = React.createRef();
+
+  componentDidMount() {
+    this.onHash = () => this.applyHash();
+    this.onScroll = () => {
+      const scrolled = window.scrollY > 40;
+      let active = '';
+      if (this.state.route === 'home') {
+        for (const n of NAV) { const el = document.getElementById(n.id); if (el && el.getBoundingClientRect().top < 160) active = n.id; }
+      }
+      if (scrolled !== this.state.scrolled || active !== this.state.active) this.setState({ scrolled, active });
+    };
+    this.onResize = () => this.setState({ w: window.innerWidth });
+    window.addEventListener('hashchange', this.onHash);
+    window.addEventListener('scroll', this.onScroll, { passive: true });
+    window.addEventListener('resize', this.onResize);
+    this.timer = setInterval(() => { if (this.props.rotateWords !== false) this.setState(s => ({ wordI: (s.wordI + 1) % WORDS.length })); }, 2600);
+    this.applyHash();
+    this.setupReveal();
+  }
+  componentWillUnmount() {
+    window.removeEventListener('hashchange', this.onHash);
+    window.removeEventListener('scroll', this.onScroll);
+    window.removeEventListener('resize', this.onResize);
+    clearInterval(this.timer);
+    if (this.io) this.io.disconnect();
+  }
+  componentDidUpdate(pp, ps) { if (ps.route !== this.state.route) this.setupReveal(); }
+
+  applyHash() {
+    const h = (location.hash || '').slice(1);
+    const was = this.state.route;
+    if (PROJECTS.some(p => p.id === h)) { this.setState({ route: h }, () => window.scrollTo(0, 0)); return; }
+    this.setState({ route: 'home' }, () => {
+      requestAnimationFrame(() => {
+        const el = h && document.getElementById(h);
+        if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 90, behavior: was === 'home' ? 'smooth' : 'auto' });
+        else if (was !== 'home') window.scrollTo(0, 0);
+      });
+    });
+  }
+
+  setupReveal() {
+    requestAnimationFrame(() => {
+      if (!this.io) this.io = new IntersectionObserver(es => es.forEach(e => {
+        if (e.isIntersecting) { e.target.style.opacity = '1'; e.target.style.transform = 'none'; this.io.unobserve(e.target); }
+      }), { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+      document.querySelectorAll('[data-reveal]:not([data-rv])').forEach(el => {
+        el.setAttribute('data-rv', '1');
+        if (el.getBoundingClientRect().top < window.innerHeight) return;
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(28px)';
+        el.style.transition = 'opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1)';
+        this.io.observe(el);
+      });
+    });
+  }
+
+  openProject(id, e) {
+    e.preventDefault();
+    const card = e.currentTarget;
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || this.props.cardExpand === false || !card) { location.hash = id; return; }
+    const r = card.getBoundingClientRect();
+    const ov = document.createElement('div');
+    ov.style.cssText = `position:fixed;z-index:100;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;background:#f3f3f1;border-radius:26px;box-shadow:0 30px 80px rgba(14,20,36,.2);transition:all .6s cubic-bezier(.7,0,.2,1);`;
+    document.body.appendChild(ov);
+    ov.getBoundingClientRect();
+    Object.assign(ov.style, { left: '0px', top: '0px', width: '100vw', height: '100vh', borderRadius: '0px' });
+    setTimeout(() => {
+      location.hash = id;
+      ov.style.transition = 'opacity .4s ease';
+      ov.style.opacity = '0';
+      setTimeout(() => ov.remove(), 420);
+    }, 560);
+  }
+
+  renderVals() {
+    const s = this.state;
+    const p = PROJECTS.find(x => x.id === s.route);
+    const glowOn = this.props.cursorGlow !== false;
+    const marqueeRow = [...AREAS, ...AREAS].map((a, i) => React.createElement('span', { key: i, style: { display: 'inline-flex', alignItems: 'center', gap: 40, paddingRight: 40, fontSize: 'clamp(20px, 2vw, 28px)', fontWeight: 500, letterSpacing: '-.03em', whiteSpace: 'nowrap', color: '#0e1424' } }, a, React.createElement('span', { style: { color: 'rgba(14,20,36,.25)', fontSize: 16 } }, '✦')));
+    const phases = p ? p.phases.map((ph, pi) => {
+      const key = p.id + ':' + pi;
+      const cur = s.steps[key] || 0;
+      return {
+        title: ph.title,
+        progress: ((cur + 1) / ph.steps.length * 100) + '%',
+        activeN: String(cur + 1).padStart(2, '0'),
+        activeT: ph.steps[cur].t,
+        items: ph.steps[cur].items,
+        steps: ph.steps.map((st, si) => ({ t: st.t, n: si + 1, on: si === cur, off: si !== cur, go: () => this.setState(x => ({ steps: { ...x.steps, [key]: si } })) }))
+      };
+    }) : [];
+    const cards = PROJECTS.filter(x => s.filter === 'Todos' || x.cats.includes(s.filter)).map(x => ({
+      title: x.title, sub: x.sub, meta: x.meta, badge: x.badge || '', href: '#' + x.id, open: e => this.openProject(x.id, e)
+    }));
+    return {
+      isHome: s.route === 'home',
+      isProject: !!p,
+      isDesktop: s.w >= 860,
+      navBg: s.scrolled || p ? 'rgba(255,255,255,.72)' : 'rgba(255,255,255,0)',
+      navShadow: s.scrolled || p ? '0 10px 30px -12px rgba(14,20,36,.18)' : 'none',
+      navBorder: s.scrolled || p ? 'rgba(14,20,36,.08)' : 'rgba(14,20,36,0)',
+      navItems: NAV.map(n => ({ ...n, target: n.target || '_self', on: s.active === n.id, off: s.active !== n.id })),
+      rotatingWord: React.createElement('span', { key: s.wordI, style: { display: 'inline-block', color: 'oklch(0.5 0.13 255)', animation: 'wordIn .7s cubic-bezier(.2,.8,.2,1) both' } }, WORDS[s.wordI]),
+      marquee: React.createElement('div', { style: { display: 'flex', width: 'max-content', animation: 'marquee 40s linear infinite' } }, marqueeRow),
+      onHeroMove: e => {
+        const g = this.glowRef.current; if (!g) return;
+        if (!glowOn) { g.style.opacity = '0'; return; }
+        const r = e.currentTarget.getBoundingClientRect();
+        g.style.opacity = '1';
+        g.style.transform = `translate(${e.clientX - r.left}px, ${e.clientY - r.top}px)`;
+      },
+      highlights: [
+        { n: '−89%', l: 'fraudes por lançamento no checkout, medido em produção', project: 'Checkout', href: '#checkout' },
+        { n: '24h', l: 'para antecipar recebíveis, antes eram 2 a 3 dias', project: 'FDIC', href: '#fdic' },
+        { n: '3–5 min', l: 'de cadastro na proposta, contra até 15 no fluxo anterior', project: 'Onboarding com IA', href: '#projeto' }
+      ],
+      filters: ['Todos', 'B2B', 'B2C', 'IA'].map(f => ({ label: f, on: s.filter === f, off: s.filter !== f, pick: () => this.setState({ filter: f }) })),
+      cards,
+      count: PROJECTS.length,
+      p: p ? { ...p, title: p.fullTitle || p.title, status: p.status || '', role: p.role || '', notice: p.notice || '', ba: p.ba || null, linked: p.linked || null, aiNote: p.aiNote || null, ai: !!p.ai } : null,
+      phases
+    };
+  }
+}
+</script>
+</body>
+</html>

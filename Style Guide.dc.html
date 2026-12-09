@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Style guide · Glenis Menezes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Geist+Mono:wght@400;500&family=Caveat:wght@500;700&display=swap">
+<style>
+body{margin:0;background:#F4EEE1;color:#0D0B33;font-family:'Bricolage Grotesque',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+a{color:#0D0B33;text-decoration:underline;text-underline-offset:3px}
+a:hover{color:#2357FF}
+::selection{background:#FFCC1A}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}
+@keyframes hop{0%,100%{transform:translateY(0) scale(1,1)}40%{transform:translateY(-18px) scale(.96,1.04)}70%{transform:translateY(0) scale(1.06,.94)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes twinkle{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(.7) rotate(45deg)}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+
+<div ref="{{ rootRef }}" data-screen-label="Style guide" style="min-height:100vh">
+
+  <header style="display:grid;grid-template-columns:repeat(auto-fit, minmax(160px, 1fr));border-bottom:1.5px solid #0D0B33;background:#F4EEE1;position:sticky;top:0;z-index:20">
+    <div style="padding:16px 20px;display:flex;align-items:center;gap:10px;border-right:1.5px solid #0D0B33;font-weight:800;font-size:20px;letter-spacing:-.03em">
+      <span style="width:22px;height:22px;border-radius:50%;border:6px solid #0D0B33;display:block"></span>Glenis Menezes
+    </div>
+    <div style="padding:14px 20px;border-right:1.5px solid #0D0B33;font-family:'Geist Mono',monospace;font-size:11px;line-height:1.5;letter-spacing:.06em;text-transform:uppercase">Product designer<br>B2B, B2C e IA</div>
+    <div style="padding:14px 20px;border-right:1.5px solid #0D0B33;font-family:'Geist Mono',monospace;font-size:11px;line-height:1.5;letter-spacing:.06em;text-transform:uppercase">Style guide v1.0<br>Dezembro 2026</div>
+    <nav style="padding:10px 14px;display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+      <a href="#cor" style="text-decoration:none;font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:8px 12px;border-radius:999px;transition:background .2s" style-hover="background:#FFCC1A;color:#0D0B33">Cor</a>
+      <a href="#tipo" style="text-decoration:none;font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:8px 12px;border-radius:999px;transition:background .2s" style-hover="background:#FF72B6;color:#0D0B33">Tipo</a>
+      <a href="#formas" style="text-decoration:none;font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:8px 12px;border-radius:999px;transition:background .2s" style-hover="background:#4CB4FF;color:#0D0B33">Formas</a>
+      <a href="#componentes" style="text-decoration:none;font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:8px 12px;border-radius:999px;transition:background .2s" style-hover="background:#FF5B1F;color:#0D0B33">Componentes</a>
+      <a href="#movimento" style="text-decoration:none;font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:8px 12px;border-radius:999px;transition:background .2s" style-hover="background:#157A45;color:#FFFDF8">Movimento</a>
+    </nav>
+  </header>
+
+  <section style="max-width:1320px;margin:0 auto;padding:clamp(40px, 6vw, 88px) clamp(16px, 3vw, 40px);display:grid;grid-template-columns:repeat(auto-fit, minmax(min(100%, 440px), 1fr));gap:48px;align-items:center">
+    <div style="display:flex;flex-direction:column;gap:28px;align-items:flex-start">
+      <span style="background:#FFCC1A;padding:7px 12px;font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase">Style guide do portfólio</span>
+      <h1 style="margin:0;font-size:clamp(44px, 6.2vw, 92px);font-weight:800;line-height:.92;letter-spacing:-.05em;text-wrap:balance">Coisas sérias, explicadas com <span style="color:#FF5B1F">cor</span>, forma e <span style="background:#FF72B6;padding:0 .12em;border-radius:.2em">bom humor</span>.</h1>
+      <p style="margin:0;max-width:520px;font-size:19px;line-height:1.5;text-wrap:pretty">Pagamentos, fraude e operação são assuntos densos. O visual faz o oposto: papel claro, blocos de cor chapada e formas com personalidade, para que qualquer pessoa entenda o que mudou em poucos segundos.</p>
+      <div style="display:flex;gap:14px;align-items:flex-start">
+        <span style="font-family:'Caveat',cursive;font-size:30px;line-height:1">+</span>
+        <span style="font-family:'Caveat',cursive;font-size:28px;line-height:1.05;transform:rotate(-3deg);display:block">pesquisar<br>&nbsp;&nbsp;desenhar<br>&nbsp;&nbsp;&nbsp;&nbsp;testar com gente</span>
+      </div>
+    </div>
+
+    <div style="position:relative;justify-self:center;width:min(100%, 440px);aspect-ratio:1;display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div style="background:#4CB4FF;border-radius:999px 999px 28px 28px;animation:bob 5s ease-in-out infinite"></div>
+      <div style="position:relative;animation:spin 22s linear infinite">
+        <span style="position:absolute;left:22%;top:0;width:56%;height:56%;border-radius:50%;background:#FF5B1F"></span>
+        <span style="position:absolute;left:22%;top:44%;width:56%;height:56%;border-radius:50%;background:#FF5B1F"></span>
+        <span style="position:absolute;left:0;top:22%;width:56%;height:56%;border-radius:50%;background:#FF5B1F"></span>
+        <span style="position:absolute;left:44%;top:22%;width:56%;height:56%;border-radius:50%;background:#FF5B1F"></span>
+        <span style="position:absolute;left:40%;top:40%;width:20%;height:20%;background:#FFCC1A;transform:rotate(45deg);border-radius:4px"></span>
+      </div>
+      <div style="background:#FF72B6;border-radius:28px;display:grid;place-items:center">
+        <span style="width:62%;aspect-ratio:1;background:#FFCC1A;clip-path:polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);animation:twinkle 4s ease-in-out infinite"></span>
+      </div>
+      <div style="background:#FFCC1A;border-radius:999px 999px 20px 20px;display:flex;align-items:center;justify-content:center;gap:8%;padding-top:6%">
+        <span style="width:30%;aspect-ratio:1;border-radius:50%;background:#FFFDF8;display:grid;place-items:center"><span style="width:50%;aspect-ratio:1;border-radius:50%;background:#0D0B33;transform:translate(calc(var(--ex, 0) * 9px), calc(var(--ey, 0) * 9px));transition:transform .12s"></span></span>
+        <span style="width:30%;aspect-ratio:1;border-radius:50%;background:#FFFDF8;display:grid;place-items:center"><span style="width:50%;aspect-ratio:1;border-radius:50%;background:#0D0B33;transform:translate(calc(var(--ex, 0) * 9px), calc(var(--ey, 0) * 9px));transition:transform .12s"></span></span>
+      </div>
+      <div style="position:absolute;left:34%;top:36%;width:32%;height:20%;background:#FFFDF8;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:8%;box-shadow:0 10px 30px -12px rgba(13,11,51,.35);animation:bob 4s 1s ease-in-out infinite">
+        <span style="width:12%;aspect-ratio:1;border-radius:50%;background:#2357FF"></span><span style="width:12%;aspect-ratio:1;border-radius:50%;background:#2357FF"></span><span style="width:12%;aspect-ratio:1;border-radius:50%;background:#2357FF"></span>
+      </div>
+      <span style="position:absolute;right:-4%;top:-5%;width:12%;aspect-ratio:1;background:#0D0B33;clip-path:polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);animation:twinkle 3s ease-in-out infinite"></span>
+    </div>
+  </section>
+
+  <div style="height:22px;background:radial-gradient(circle at 50% 0, #F4EEE1 14px, transparent 14.5px) 0 0/30px 22px repeat-x, #0D0B33"></div>
+  <section style="background:#0D0B33;color:#F4EEE1">
+    <div style="max-width:1320px;margin:0 auto;padding:32px clamp(16px, 3vw, 40px) 40px;display:grid;grid-template-columns:repeat(auto-fit, minmax(min(100%, 260px), 1fr));gap:12px">
+      <div style="padding:8px 4px;display:flex;flex-direction:column;gap:6px">
+        <span style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#FFCC1A">01 · Princípio</span>
+        <strong style="font-size:26px;font-weight:700;letter-spacing:-.03em;line-height:1.1">Entende de relance</strong>
+        <span style="font-size:16px;line-height:1.5;color:#E3DCCB">O resultado aparece antes da explicação. Número grande, contexto curto.</span>
+      </div>
+      <div style="padding:8px 4px;display:flex;flex-direction:column;gap:6px">
+        <span style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#FF72B6">02 · Princípio</span>
+        <strong style="font-size:26px;font-weight:700;letter-spacing:-.03em;line-height:1.1">Cor tem função</strong>
+        <span style="font-size:16px;line-height:1.5;color:#E3DCCB">Cada projeto ganha uma cor e a carrega do card até a página do caso.</span>
+      </div>
+      <div style="padding:8px 4px;display:flex;flex-direction:column;gap:6px">
+        <span style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#4CB4FF">03 · Princípio</span>
+        <strong style="font-size:26px;font-weight:700;letter-spacing:-.03em;line-height:1.1">Brinca, mas não atrapalha</strong>
+        <span style="font-family:'Bricolage Grotesque',sans-serif;font-size:16px;line-height:1.5;color:#E3DCCB">Formas e movimento decoram as bordas. O texto fica sempre limpo e legível.</span>
+      </div>
+    </div>
+  </section>
+  <div style="height:22px;background:radial-gradient(circle at 50% 100%, #F4EEE1 14px, transparent 14.5px) 0 0/30px 22px repeat-x, #0D0B33"></div>
+
+  <section id="cor" style="max-width:1320px;margin:0 auto;padding:clamp(56px, 7vw, 96px) clamp(16px, 3vw, 40px) 0">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;border-top:1.5px solid #0D0B33;padding-top:20px;margin-bottom:28px">
+      <h2 style="margin:0;display:flex;align-items:baseline;gap:16px;font-size:clamp(40px, 5vw, 72px);font-weight:800;letter-spacing:-.05em;line-height:.95"><span style="font-family:'Geist Mono',monospace;font-size:14px;font-weight:500;letter-spacing:.04em">01</span>Cor</h2>
+      <p style="margin:0;max-width:420px;font-size:16px;line-height:1.5">Papel e tinta seguram 80% da página. As seis cores vivas entram em blocos chapados, nunca em degradê. Clique para copiar o hex.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(min(100%, 200px), 1fr));gap:10px">
+      <sc-for list="{{ swatches }}" as="c" hint-placeholder-count="8">
+        <button onClick="{{ c.copy }}" style="text-align:left;border:0;font:inherit;cursor:pointer;background:{{ c.hex }};color:{{ c.ink }};border-radius:24px;padding:20px;min-height:200px;display:flex;flex-direction:column;justify-content:space-between;gap:24px;box-shadow:inset 0 0 0 1.5px {{ c.ring }};transition:transform .25s cubic-bezier(.2,.8,.2,1)" style-hover="transform:translateY(-4px) rotate(-1deg)">
+          <span style="display:flex;justify-content:space-between;gap:8px;font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase"><span>{{ c.role }}</span><span>{{ c.state }}</span></span>
+          <span style="display:flex;flex-direction:column;gap:4px">
+            <strong style="font-size:30px;font-weight:800;letter-spacing:-.04em;line-height:1">{{ c.name }}</strong>
+            <span style="font-family:'Geist Mono',monospace;font-size:12px">{{ c.hex }}</span>
+          </span>
+        </button>
+      </sc-for>
+    </div>
+
+    <p style="margin:40px 0 12px;font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase">Combinações aprovadas</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(min(100%, 150px), 1fr));gap:10px">
+      <div style="background:#FFCC1A;color:#0D0B33;border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:22px"><strong style="font-size:40px;font-weight:800;letter-spacing:-.05em;line-height:1">Aa</strong><span style="font-family:'Geist Mono',monospace;font-size:11px">Tinta / Amarelo</span></div>
+      <div style="background:#FF72B6;color:#0D0B33;border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:22px"><strong style="font-size:40px;font-weight:800;letter-spacing:-.05em;line-height:1">Aa</strong><span style="font-family:'Geist Mono',monospace;font-size:11px">Tinta / Rosa</span></div>
+      <div style="background:#2357FF;color:#FFFDF8;border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:22px"><strong style="font-size:40px;font-weight:800;letter-spacing:-.05em;line-height:1">Aa</strong><span style="font-family:'Geist Mono',monospace;font-size:11px">Branco / Azul</span></div>
+      <div style="background:#FF5B1F;color:#0D0B33;border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:22px"><strong style="font-size:40px;font-weight:800;letter-spacing:-.05em;line-height:1">Aa</strong><span style="font-family:'Geist Mono',monospace;font-size:11px">Tinta / Laranja</span></div>
+      <div style="background:#157A45;color:#FFFDF8;border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:22px"><strong style="font-size:40px;font-weight:800;letter-spacing:-.05em;line-height:1">Aa</strong><span style="font-family:'Geist Mono',monospace;font-size:11px">Branco / Verde</span></div>
+      <div style="background:#0D0B33;color:#FFCC1A;border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:22px"><strong style="font-size:40px;font-weight:800;letter-spacing:-.05em;line-height:1">Aa</strong><span style="font-family:'Geist Mono',monospace;font-size:11px">Amarelo / Tinta</span></div>
+    </div>
+  </section>
+
+  <section id="tipo" style="max-width:1320px;margin:0 auto;padding:clamp(56px, 7vw, 96px) clamp(16px, 3vw, 40px) 0">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;border-top:1.5px solid #0D0B33;padding-top:20px;margin-bottom:28px">
+      <h2 style="margin:0;display:flex;align-items:baseline;gap:16px;font-size:clamp(40px, 5vw, 72px);font-weight:800;letter-spacing:-.05em;line-height:.95"><span style="font-family:'Geist Mono',monospace;font-size:14px;font-weight:500;letter-spacing:.04em">02</span>Tipografia</h2>
+      <p style="margin:0;max-width:420px;font-size:16px;line-height:1.5">Uma grotesca com personalidade para quase tudo. Mono para rótulos e dados. Letra de mão só em notas curtas, no máximo uma por tela.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(min(100%, 300px), 1fr));gap:10px;margin-bottom:10px">
+      <div style="background:#FFFDF8;border-radius:28px;padding:28px;display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-height:300px">
+        <span style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase">Principal · títulos e texto</span>
+        <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px">
+          <span style="font-size:clamp(110px, 14vw, 200px);font-weight:800;letter-spacing:-.06em;line-height:.8">Aa</span>
+          <span style="display:flex;flex-direction:column;gap:6px;font-size:16px;line-height:1.45"><strong style="font-size:28px;font-weight:800;letter-spacing:-.03em">Bricolage Grotesque</strong>400 · 600 · 800<br>Aa Bb Cc Dd Ee Ff Gg 0123456789</span>
+        </div>
+      </div>
+      <div style="background:#0D0B33;color:#F4EEE1;border-radius:28px;padding:28px;display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-height:300px">
+        <span style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#FFCC1A">Rótulos e dados</span>
+        <span style="font-family:'Geist Mono',monospace;font-size:46px;line-height:1">−89%<br>24h</span>
+        <strong style="font-family:'Geist Mono',monospace;font-size:15px;font-weight:500">Geist Mono · 400 · 500</strong>
+      </div>
+      <div style="background:#FF72B6;border-radius:28px;padding:28px;display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-height:300px">
+        <span style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase">Nota de mão</span>
+        <span style="font-family:'Caveat',cursive;font-size:44px;line-height:1;transform:rotate(-4deg);display:block">testei com gente de verdade</span>
+        <strong style="font-size:15px;font-weight:600">Caveat · 500 · 700</strong>
+      </div>
+    </div>
+    <div style="background:#FFFDF8;border-radius:28px;padding:8px 28px">
+      <div style="display:grid;grid-template-columns:minmax(110px, 160px) minmax(0, 1fr);gap:8px 24px;align-items:baseline;padding:20px 0;border-bottom:1.5px dashed rgba(13,11,51,.2)"><span style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase">Display · 96/0.92</span><span style="font-size:clamp(48px, 6.4vw, 96px);font-weight:800;letter-spacing:-.05em;line-height:.92">−89% fraudes</span></div>
+      <div style="display:grid;grid-template-columns:minmax(110px, 160px) minmax(0, 1fr);gap:8px 24px;align-items:baseline;padding:20px 0;border-bottom:1.5px dashed rgba(13,11,51,.2)"><span style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase">H1 · 64/1.0</span><span style="font-size:clamp(38px, 4.4vw, 64px);font-weight:800;letter-spacing:-.045em;line-height:1">Clareza na complexidade</span></div>
+      <div style="display:grid;grid-template-columns:minmax(110px, 160px) minmax(0, 1fr);gap:8px 24px;align-items:baseline;padding:20px 0;border-bottom:1.5px dashed rgba(13,11,51,.2)"><span style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase">H2 · 40/1.05</span><span style="font-size:clamp(28px, 3vw, 40px);font-weight:700;letter-spacing:-.035em;line-height:1.05">Um checkout que só pede mais quando há sinal de fraude</span></div>
+      <div style="display:grid;grid-template-columns:minmax(110px, 160px) minmax(0, 1fr);gap:8px 24px;align-items:baseline;padding:20px 0;border-bottom:1.5px dashed rgba(13,11,51,.2)"><span style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase">H3 · 24/1.15</span><span style="font-size:24px;font-weight:700;letter-spacing:-.025em;line-height:1.15">Antecipar o próprio dinheiro em até 24 horas</span></div>
+      <div style="display:grid;grid-template-columns:minmax(110px, 160px) minmax(0, 1fr);gap:8px 24px;align-items:baseline;padding:20px 0;border-bottom:1.5px dashed rgba(13,11,51,.2)"><span style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase">Texto · 18/1.55</span><span style="font-size:18px;line-height:1.55;max-width:640px">Do pedido manual de dois a três dias à antecipação em até 24 horas, com o valor líquido mostrado desde o início.</span></div>
+      <div style="display:grid;grid-template-columns:minmax(110px, 160px) minmax(0, 1fr);gap:8px 24px;align-items:baseline;padding:20px 0"><span style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase">Rótulo · 12 mono</span><span style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase">Checkout · em produção</span></div>
+    </div>
+  </section>
+
+  <section id="formas" style="max-width:1320px;margin:0 auto;padding:clamp(56px, 7vw, 96px) clamp(16px, 3vw, 40px) 0">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;border-top:1.5px solid #0D0B33;padding-top:20px;margin-bottom:28px">
+      <h2 style="margin:0;display:flex;align-items:baseline;gap:16px;font-size:clamp(40px, 5vw, 72px);font-weight:800;letter-spacing:-.05em;line-height:.95"><span style="font-family:'Geist Mono',monospace;font-size:14px;font-weight:500;letter-spacing:.04em">03</span>Formas</h2>
+      <p style="margin:0;max-width:420px;font-size:16px;line-height:1.5">Oito formas geométricas, sempre chapadas e sem contorno. Combine duas ou três por bloco. Os olhinhos seguem o cursor.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(min(100%, 180px), 1fr));gap:10px">
+      <div style="background:#FFFDF8;border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:16px"><div style="aspect-ratio:1;display:grid;place-items:center"><span style="width:62%;height:78%;background:#4CB4FF;border-radius:999px 999px 14px 14px"></span></div><span style="display:flex;justify-content:space-between;font-size:16px;font-weight:700">Arco<span style="font-family:'Geist Mono',monospace;font-size:11px;font-weight:400">capas</span></span></div>
+      <div style="background:#FFFDF8;border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:16px"><div style="aspect-ratio:1;position:relative;margin:10%"><span style="position:absolute;left:22%;top:0;width:56%;height:56%;border-radius:50%;background:#FF5B1F"></span><span style="position:absolute;left:22%;top:44%;width:56%;height:56%;border-radius:50%;background:#FF5B1F"></span><span style="position:absolute;left:0;top:22%;width:56%;height:56%;border-radius:50%;background:#FF5B1F"></span><span style="position:absolute;left:44%;top:22%;width:56%;height:56%;border-radius:50%;background:#FF5B1F"></span></div><span style="display:flex;justify-content:space-between;font-size:16px;font-weight:700">Flor<span style="font-family:'Geist Mono',monospace;font-size:11px;font-weight:400">destaques</span></span></div>
+      <div style="background:#FFFDF8;border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:16px"><div style="aspect-ratio:1;display:grid;place-items:center"><span style="width:76%;aspect-ratio:1;background:#FFCC1A;clip-path:polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%)"></span></div><span style="display:flex;justify-content:space-between;font-size:16px;font-weight:700">Brilho<span style="font-family:'Geist Mono',monospace;font-size:11px;font-weight:400">IA</span></span></div>
+      <div style="background:#FFFDF8;border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:16px"><div style="aspect-ratio:1;display:grid;place-items:center"><span style="width:70%;height:70%;background:#FF72B6;border-radius:24%"></span></div><span style="display:flex;justify-content:space-between;font-size:16px;font-weight:700">Bloco<span style="font-family:'Geist Mono',monospace;font-size:11px;font-weight:400">fundos</span></span></div>
+      <div style="background:#FFFDF8;border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:16px"><div style="aspect-ratio:1;display:grid;place-items:center"><span style="width:72%;height:72%;background:#2357FF;border-radius:100% 0 0 0"></span></div><span style="display:flex;justify-content:space-between;font-size:16px;font-weight:700">Quarto<span style="font-family:'Geist Mono',monospace;font-size:11px;font-weight:400">cantos</span></span></div>
+      <div style="background:#FFFDF8;border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:16px"><div style="aspect-ratio:1;display:grid;place-items:center;position:relative"><span style="position:absolute;width:20%;height:78%;left:40%;top:11%;background:#157A45;border-radius:999px"></span><span style="position:absolute;width:20%;height:78%;left:40%;top:11%;background:#157A45;border-radius:999px;transform:rotate(60deg)"></span><span style="position:absolute;width:20%;height:78%;left:40%;top:11%;background:#157A45;border-radius:999px;transform:rotate(-60deg)"></span></div><span style="display:flex;justify-content:space-between;font-size:16px;font-weight:700">Asterisco<span style="font-family:'Geist Mono',monospace;font-size:11px;font-weight:400">notas</span></span></div>
+      <div style="background:#FFFDF8;border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:16px"><div style="aspect-ratio:1;display:grid;place-items:center"><span style="width:78%;height:42%;background:#0D0B33;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:9%"><span style="width:12%;aspect-ratio:1;border-radius:50%;background:#FFCC1A"></span><span style="width:12%;aspect-ratio:1;border-radius:50%;background:#FFCC1A"></span><span style="width:12%;aspect-ratio:1;border-radius:50%;background:#FFCC1A"></span></span></div><span style="display:flex;justify-content:space-between;font-size:16px;font-weight:700">Balão<span style="font-family:'Geist Mono',monospace;font-size:11px;font-weight:400">pesquisa</span></span></div>
+      <div style="background:#FFFDF8;border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:16px"><div style="aspect-ratio:1;display:grid;place-items:center"><span style="width:76%;height:76%;background:#FFCC1A;border-radius:999px 999px 14px 14px;display:flex;align-items:center;justify-content:center;gap:8%;padding-top:10%"><span style="width:30%;aspect-ratio:1;border-radius:50%;background:#FFFDF8;display:grid;place-items:center"><span style="width:50%;aspect-ratio:1;border-radius:50%;background:#0D0B33;transform:translate(calc(var(--ex, 0) * 5px), calc(var(--ey, 0) * 5px))"></span></span><span style="width:30%;aspect-ratio:1;border-radius:50%;background:#FFFDF8;display:grid;place-items:center"><span style="width:50%;aspect-ratio:1;border-radius:50%;background:#0D0B33;transform:translate(calc(var(--ex, 0) * 5px), calc(var(--ey, 0) * 5px))"></span></span></span></div><span style="display:flex;justify-content:space-between;font-size:16px;font-weight:700">Olhinhos<span style="font-family:'Geist Mono',monospace;font-size:11px;font-weight:400">mascote</span></span></div>
+    </div>
+
+    <p style="margin:40px 0 12px;font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase">Texturas e bordas</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(min(100%, 200px), 1fr));gap:10px">
+      <div style="border-radius:24px;overflow:hidden;background:#FFFDF8;display:flex;flex-direction:column"><div style="height:140px;background:radial-gradient(#2357FF 22%, transparent 24%) 0 0/18px 18px, #4CB4FF"></div><span style="padding:14px 18px;font-size:15px;font-weight:700">Pontos</span></div>
+      <div style="border-radius:24px;overflow:hidden;background:#FFFDF8;display:flex;flex-direction:column"><div style="height:140px;background:conic-gradient(#FF72B6 25%, #FFCC1A 0 50%, #FF72B6 0 75%, #FFCC1A 0) 0 0/36px 36px"></div><span style="padding:14px 18px;font-size:15px;font-weight:700">Xadrez</span></div>
+      <div style="border-radius:24px;overflow:hidden;background:#FFFDF8;display:flex;flex-direction:column"><div style="height:140px;background:repeating-linear-gradient(-45deg, #FF5B1F 0 10px, #F4EEE1 10px 20px)"></div><span style="padding:14px 18px;font-size:15px;font-weight:700">Listras</span></div>
+      <div style="border-radius:24px;overflow:hidden;background:#FFFDF8;display:flex;flex-direction:column"><div style="height:140px;display:flex;flex-direction:column"><div style="flex:1;background:#157A45"></div><div style="height:18px;background:radial-gradient(circle at 50% 0, #157A45 12px, transparent 12.5px) 0 0/26px 18px repeat-x"></div></div><span style="padding:14px 18px;font-size:15px;font-weight:700">Borda recortada</span></div>
+      <div style="border-radius:24px;overflow:hidden;background:#FFFDF8;display:flex;flex-direction:column"><div style="height:140px;background:linear-gradient(#0D0B33 1.5px, transparent 1.5px) 0 0/28px 28px, linear-gradient(90deg, #0D0B33 1.5px, transparent 1.5px) 0 0/28px 28px, #F4EEE1;opacity:.9"></div><span style="padding:14px 18px;font-size:15px;font-weight:700">Grade de caderno</span></div>
+    </div>
+  </section>
+
+  <section id="componentes" style="max-width:1320px;margin:0 auto;padding:clamp(56px, 7vw, 96px) clamp(16px, 3vw, 40px) 0">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;border-top:1.5px solid #0D0B33;padding-top:20px;margin-bottom:28px">
+      <h2 style="margin:0;display:flex;align-items:baseline;gap:16px;font-size:clamp(40px, 5vw, 72px);font-weight:800;letter-spacing:-.05em;line-height:.95"><span style="font-family:'Geist Mono',monospace;font-size:14px;font-weight:500;letter-spacing:.04em">04</span>Componentes</h2>
+      <p style="margin:0;max-width:420px;font-size:16px;line-height:1.5">Peças do portfólio já com conteúdo real. A cabeça desta página, com divisórias finas, é o modelo de navegação.</p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(min(100%, 380px), 1fr));gap:10px;margin-bottom:10px">
+      <div style="background:#FFFDF8;border-radius:28px;padding:28px;display:flex;flex-direction:column;gap:22px">
+        <span style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase">Botões</span>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+          <a href="#componentes" style="text-decoration:none;display:inline-flex;align-items:center;gap:14px;background:#0D0B33;color:#FFFDF8;border-radius:999px;padding:8px 8px 8px 22px;font-size:16px;font-weight:600;box-shadow:0 0 0 #FF72B6;transition:transform .2s, box-shadow .2s" style-hover="transform:translate(-3px, -3px);box-shadow:5px 5px 0 #FF72B6;color:#FFFDF8">Ver projetos<span style="width:38px;height:38px;border-radius:50%;background:#FFCC1A;color:#0D0B33;display:grid;place-items:center">→</span></a>
+          <a href="#componentes" style="text-decoration:none;display:inline-flex;align-items:center;border:1.5px solid #0D0B33;border-radius:999px;padding:13px 22px;font-size:16px;font-weight:600;transition:background .2s" style-hover="background:#FFCC1A;color:#0D0B33">Baixar currículo</a>
+          <a href="#componentes" style="font-size:16px;font-weight:600">Ler o caso completo →</a>
+          <button aria-label="Próximo" style="width:48px;height:48px;border-radius:50%;border:1.5px solid #0D0B33;background:transparent;font:inherit;font-size:18px;cursor:pointer;transition:background .2s, transform .2s" style-hover="background:#4CB4FF;transform:rotate(-12deg)">→</button>
+        </div>
+        <span style="font-size:14px;line-height:1.5">Hover primário: sobe e ganha sombra rosa chapada. Nunca sombra borrada.</span>
+      </div>
+      <div style="background:#FFFDF8;border-radius:28px;padding:28px;display:flex;flex-direction:column;gap:22px">
+        <span style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase">Etiquetas</span>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <span style="background:#2357FF;color:#FFFDF8;border-radius:999px;padding:6px 12px;font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase">B2B</span>
+          <span style="background:#FF72B6;color:#0D0B33;border-radius:999px;padding:6px 12px;font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase">B2C</span>
+          <span style="background:#FFCC1A;color:#0D0B33;border-radius:999px;padding:6px 12px 6px 8px;font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;display:inline-flex;align-items:center;gap:6px"><span style="width:12px;height:12px;background:#0D0B33;clip-path:polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%)"></span>Com IA</span>
+          <span style="background:#157A45;color:#FFFDF8;border-radius:999px;padding:6px 12px;font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase">Em produção</span>
+          <span style="border:1.5px solid #0D0B33;border-radius:999px;padding:5px 11px;font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase">Simulação</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap">
+          <div style="width:120px;height:120px;border-radius:50%;background:#FFCC1A;position:relative;flex:0 0 auto">
+            <svg viewBox="0 0 120 120" style="position:absolute;inset:0;width:100%;height:100%;animation:spin 16s linear infinite"><defs><path id="ring" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"></path></defs><text style="font-family:'Geist Mono',monospace;font-size:9.6px;letter-spacing:2px;text-transform:uppercase" fill="#0D0B33"><textPath href="#ring">Product designer · Glenis Menezes · </textPath></text></svg>
+            <span style="position:absolute;left:36%;top:36%;width:28%;height:28%;background:#FF5B1F;clip-path:polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%)"></span>
+          </div>
+          <span style="flex:1 1 160px;font-size:14px;line-height:1.5">Selo giratório: um por página, perto de uma chamada para contato.</span>
+        </div>
+      </div>
+    </div>
+
+    <p style="margin:32px 0 12px;font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase">Cards de projeto</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(min(100%, 240px), 1fr));gap:10px;margin-bottom:10px">
+      <a href="#componentes" style="text-decoration:none;color:#0D0B33;background:#FF5B1F;border-radius:28px;padding:22px;min-height:340px;display:flex;flex-direction:column;justify-content:space-between;gap:24px;transition:transform .3s cubic-bezier(.2,.8,.2,1)" style-hover="transform:translateY(-6px) rotate(-1.5deg);color:#0D0B33">
+        <span style="display:flex;justify-content:space-between;font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase"><span>01 · B2C</span><span>Em produção</span></span>
+        <span style="font-size:clamp(90px, 9vw, 130px);font-weight:800;letter-spacing:-.07em;line-height:.8">C</span>
+        <span style="display:flex;flex-direction:column;gap:6px"><strong style="font-size:28px;font-weight:800;letter-spacing:-.035em">Checkout</strong><span style="font-size:15px;line-height:1.4">Só pede mais quando há sinal de fraude.</span></span>
+      </a>
+      <a href="#componentes" style="text-decoration:none;color:#0D0B33;background:#4CB4FF;border-radius:28px;padding:22px;min-height:340px;display:flex;flex-direction:column;justify-content:space-between;gap:24px;transition:transform .3s cubic-bezier(.2,.8,.2,1)" style-hover="transform:translateY(-6px) rotate(1.5deg);color:#0D0B33">
+        <span style="display:flex;justify-content:space-between;font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase"><span>02 · B2B</span><span>Em uso</span></span>
+        <span style="font-size:clamp(90px, 9vw, 130px);font-weight:800;letter-spacing:-.07em;line-height:.8">F</span>
+        <span style="display:flex;flex-direction:column;gap:6px"><strong style="font-size:28px;font-weight:800;letter-spacing:-.035em">FDIC</strong><span style="font-size:15px;line-height:1.4">Antecipar o próprio dinheiro em até 24 horas.</span></span>
+      </a>
+      <a href="#componentes" style="text-decoration:none;color:#0D0B33;background:#FFCC1A;border-radius:28px;padding:22px;min-height:340px;display:flex;flex-direction:column;justify-content:space-between;gap:24px;transition:transform .3s cubic-bezier(.2,.8,.2,1)" style-hover="transform:translateY(-6px) rotate(-1.5deg);color:#0D0B33">
+        <span style="display:flex;justify-content:space-between;font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase"><span>03 · IA</span><span>Simulação</span></span>
+        <span style="font-size:clamp(90px, 9vw, 130px);font-weight:800;letter-spacing:-.07em;line-height:.8">O</span>
+        <span style="display:flex;flex-direction:column;gap:6px"><strong style="font-size:28px;font-weight:800;letter-spacing:-.035em">Onboarding com IA</strong><span style="font-size:15px;line-height:1.4">Um cadastro que parece uma conversa.</span></span>
+      </a>
+      <a href="#componentes" style="text-decoration:none;color:#0D0B33;background:#FF72B6;border-radius:28px;padding:22px;min-height:340px;display:flex;flex-direction:column;justify-content:space-between;gap:24px;transition:transform .3s cubic-bezier(.2,.8,.2,1)" style-hover="transform:translateY(-6px) rotate(1.5deg);color:#0D0B33">
+        <span style="display:flex;justify-content:space-between;font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase"><span>04 · B2B</span><span>Proposta</span></span>
+        <span style="font-size:clamp(90px, 9vw, 130px);font-weight:800;letter-spacing:-.07em;line-height:.8">O</span>
+        <span style="display:flex;flex-direction:column;gap:6px"><strong style="font-size:28px;font-weight:800;letter-spacing:-.035em">Omnichannel</strong><span style="font-size:15px;line-height:1.4">Atendimento que o operador controla.</span></span>
+      </a>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(min(100%, 380px), 1fr));gap:10px;margin-top:32px">
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <span style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase">Antes e depois</span>
+        <div style="flex:1;display:grid;grid-template-columns:minmax(0, 1fr) minmax(0, 1.3fr);gap:10px">
+          <div style="background:#FFFDF8;border-radius:24px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;gap:20px;border:1.5px dashed rgba(13,11,51,.3)">
+            <span style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase">Antes</span>
+            <span style="font-size:40px;font-weight:800;letter-spacing:-.05em;line-height:1;text-decoration:line-through;text-decoration-color:#FF5B1F;text-decoration-thickness:4px">2–3 dias</span>
+            <span style="font-size:14px;line-height:1.4">com um gerente no meio</span>
+          </div>
+          <div style="background:#157A45;color:#FFFDF8;border-radius:24px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;gap:20px;position:relative;overflow:hidden">
+            <span style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase">Depois</span>
+            <span style="font-size:72px;font-weight:800;letter-spacing:-.06em;line-height:.9">24h</span>
+            <span style="font-size:14px;line-height:1.4">antecipação direto pelo app</span>
+            <span style="position:absolute;right:-18px;top:-18px;width:90px;height:90px;background:#FFCC1A;clip-path:polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);animation:twinkle 4s ease-in-out infinite"></span>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <span style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase">Nota adesiva</span>
+        <div style="flex:1;display:grid;place-items:center;background:linear-gradient(rgba(13,11,51,.08) 1px, transparent 1px) 0 0/24px 24px, linear-gradient(90deg, rgba(13,11,51,.08) 1px, transparent 1px) 0 0/24px 24px, #FFFDF8;border-radius:24px;padding:36px 20px">
+          <div style="position:relative;background:#FFCC1A;padding:30px 26px 24px;width:min(100%, 300px);transform:rotate(-2.5deg);box-shadow:0 18px 30px -18px rgba(13,11,51,.4);transition:transform .3s" style-hover="transform:rotate(1deg) scale(1.03)">
+            <span style="position:absolute;top:-12px;left:50%;width:90px;height:24px;margin-left:-45px;background:rgba(76,180,255,.7);transform:rotate(3deg)"></span>
+            <span style="display:block;font-family:'Caveat',cursive;font-size:30px;line-height:1;margin-bottom:14px">como eu trabalho</span>
+            <span style="display:flex;flex-direction:column;gap:8px;font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase">
+              <span style="display:flex;gap:10px;align-items:center"><span style="width:14px;height:14px;border:1.5px solid #0D0B33;background:#0D0B33"></span>Começo pelo contexto</span>
+              <span style="display:flex;gap:10px;align-items:center"><span style="width:14px;height:14px;border:1.5px solid #0D0B33;background:#0D0B33"></span>IA com critério</span>
+              <span style="display:flex;gap:10px;align-items:center"><span style="width:14px;height:14px;border:1.5px solid #0D0B33"></span>Clareza na complexidade</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p style="margin:32px 0 12px;font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase">Linha do tempo do projeto</p>
+    <div style="background:#FFFDF8;border-radius:28px;padding:28px">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(min(100%, 170px), 1fr));gap:20px 12px;position:relative">
+        <div style="display:flex;flex-direction:column;gap:12px"><span style="display:flex;align-items:center;gap:8px"><span style="width:14px;height:14px;border-radius:50%;background:#FF5B1F"></span><span style="flex:1;height:1.5px;background:#0D0B33"></span></span><span style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.08em">DISCOVERY · 01</span><strong style="font-size:19px;font-weight:700;letter-spacing:-.02em;line-height:1.2">Definir o problema e o caminho</strong><span style="align-self:flex-start;background:#FF5B1F;border-radius:999px;padding:4px 10px;font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:.08em">PESQUISA</span></div>
+        <div style="display:flex;flex-direction:column;gap:12px"><span style="display:flex;align-items:center;gap:8px"><span style="width:14px;height:14px;border-radius:50%;background:#FF72B6"></span><span style="flex:1;height:1.5px;background:#0D0B33"></span></span><span style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.08em">DISCOVERY · 02</span><strong style="font-size:19px;font-weight:700;letter-spacing:-.02em;line-height:1.2">Validar com pessoas e com a empresa</strong><span style="align-self:flex-start;background:#FF72B6;border-radius:999px;padding:4px 10px;font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:.08em">TESTES</span></div>
+        <div style="display:flex;flex-direction:column;gap:12px"><span style="display:flex;align-items:center;gap:8px"><span style="width:14px;height:14px;border-radius:50%;background:#FFCC1A"></span><span style="flex:1;height:1.5px;background:#0D0B33"></span></span><span style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.08em">DELIVERY · 03</span><strong style="font-size:19px;font-weight:700;letter-spacing:-.02em;line-height:1.2">Prototipar com IA</strong><span style="align-self:flex-start;background:#FFCC1A;border-radius:999px;padding:4px 10px;font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:.08em">PROTÓTIPO</span></div>
+        <div style="display:flex;flex-direction:column;gap:12px"><span style="display:flex;align-items:center;gap:8px"><span style="width:14px;height:14px;border-radius:50%;background:#4CB4FF"></span><span style="flex:1;height:1.5px;background:#0D0B33"></span></span><span style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.08em">DELIVERY · 04</span><strong style="font-size:19px;font-weight:700;letter-spacing:-.02em;line-height:1.2">Construir com IA</strong><span style="align-self:flex-start;background:#4CB4FF;border-radius:999px;padding:4px 10px;font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:.08em">CÓDIGO</span></div>
+        <div style="display:flex;flex-direction:column;gap:12px"><span style="display:flex;align-items:center;gap:8px"><span style="width:14px;height:14px;border-radius:50%;background:#157A45"></span><span style="flex:1;height:1.5px;background:transparent"></span></span><span style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.08em">DELIVERY · 05</span><strong style="font-size:19px;font-weight:700;letter-spacing:-.02em;line-height:1.2">Entrega e impacto</strong><span style="align-self:flex-start;background:#157A45;color:#FFFDF8;border-radius:999px;padding:4px 10px;font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:.08em">RESULTADO</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="movimento" style="max-width:1320px;margin:0 auto;padding:clamp(56px, 7vw, 96px) clamp(16px, 3vw, 40px) 0">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;border-top:1.5px solid #0D0B33;padding-top:20px;margin-bottom:28px">
+      <h2 style="margin:0;display:flex;align-items:baseline;gap:16px;font-size:clamp(40px, 5vw, 72px);font-weight:800;letter-spacing:-.05em;line-height:.95"><span style="font-family:'Geist Mono',monospace;font-size:14px;font-weight:500;letter-spacing:.04em">05</span>Movimento</h2>
+      <p style="margin:0;max-width:420px;font-size:16px;line-height:1.5">Passe o mouse em cada forma. Movimento curto, com mola, e sempre desligado para quem pede menos movimento.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(min(100%, 220px), 1fr));gap:10px">
+      <div style="background:#FF72B6;border-radius:28px;padding:22px;display:flex;flex-direction:column;gap:18px;min-height:280px">
+        <div style="flex:1;display:grid;place-items:center"><span style="width:96px;height:96px;background:#FFCC1A;border-radius:24px;cursor:pointer" style-hover="animation:wiggle .45s ease-in-out infinite"></span></div>
+        <span style="display:flex;flex-direction:column;gap:2px"><strong style="font-size:22px;font-weight:800;letter-spacing:-.03em">Balança</strong><span style="font-family:'Geist Mono',monospace;font-size:11px">±7° · 450ms · cards e ícones</span></span>
+      </div>
+      <div style="background:#4CB4FF;border-radius:28px;padding:22px;display:flex;flex-direction:column;gap:18px;min-height:280px">
+        <div style="flex:1;display:grid;place-items:center"><span style="width:96px;height:96px;background:#0D0B33;border-radius:999px 999px 16px 16px;cursor:pointer;transform-origin:bottom" style-hover="animation:hop .6s cubic-bezier(.3,1.6,.5,1) infinite"></span></div>
+        <span style="display:flex;flex-direction:column;gap:2px"><strong style="font-size:22px;font-weight:800;letter-spacing:-.03em">Pula</strong><span style="font-family:'Geist Mono',monospace;font-size:11px">18px · 600ms · botões e mascote</span></span>
+      </div>
+      <div style="background:#FFCC1A;border-radius:28px;padding:22px;display:flex;flex-direction:column;gap:18px;min-height:280px">
+        <div style="flex:1;display:grid;place-items:center"><span style="width:110px;height:110px;position:relative;cursor:pointer;transition:transform .8s cubic-bezier(.2,.8,.2,1)" style-hover="transform:rotate(180deg) scale(1.1)"><span style="position:absolute;left:22%;top:0;width:56%;height:56%;border-radius:50%;background:#FF5B1F"></span><span style="position:absolute;left:22%;top:44%;width:56%;height:56%;border-radius:50%;background:#FF5B1F"></span><span style="position:absolute;left:0;top:22%;width:56%;height:56%;border-radius:50%;background:#FF5B1F"></span><span style="position:absolute;left:44%;top:22%;width:56%;height:56%;border-radius:50%;background:#FF5B1F"></span></span></div>
+        <span style="display:flex;flex-direction:column;gap:2px"><strong style="font-size:22px;font-weight:800;letter-spacing:-.03em">Gira</strong><span style="font-family:'Geist Mono',monospace;font-size:11px">180° · 800ms · flores e selos</span></span>
+      </div>
+      <div style="background:#0D0B33;color:#F4EEE1;border-radius:28px;padding:22px;display:flex;flex-direction:column;gap:18px;min-height:280px">
+        <div style="flex:1;display:grid;place-items:center"><span style="width:110px;height:96px;background:#FFCC1A;border-radius:999px 999px 16px 16px;display:flex;align-items:center;justify-content:center;gap:10%;padding-top:10%"><span style="width:30%;aspect-ratio:1;border-radius:50%;background:#FFFDF8;display:grid;place-items:center"><span style="width:50%;aspect-ratio:1;border-radius:50%;background:#0D0B33;transform:translate(calc(var(--ex, 0) * 6px), calc(var(--ey, 0) * 6px))"></span></span><span style="width:30%;aspect-ratio:1;border-radius:50%;background:#FFFDF8;display:grid;place-items:center"><span style="width:50%;aspect-ratio:1;border-radius:50%;background:#0D0B33;transform:translate(calc(var(--ex, 0) * 6px), calc(var(--ey, 0) * 6px))"></span></span></span></div>
+        <span style="display:flex;flex-direction:column;gap:2px"><strong style="font-size:22px;font-weight:800;letter-spacing:-.03em">Olha</strong><span style="font-family:'Geist Mono',monospace;font-size:11px;color:#E3DCCB">segue o cursor · só no mascote</span></span>
+      </div>
+    </div>
+  </section>
+
+  <section style="max-width:1320px;margin:0 auto;padding:clamp(56px, 7vw, 96px) clamp(16px, 3vw, 40px) 0">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;border-top:1.5px solid #0D0B33;padding-top:20px;margin-bottom:28px">
+      <h2 style="margin:0;display:flex;align-items:baseline;gap:16px;font-size:clamp(40px, 5vw, 72px);font-weight:800;letter-spacing:-.05em;line-height:.95"><span style="font-family:'Geist Mono',monospace;font-size:14px;font-weight:500;letter-spacing:.04em">06</span>Espaço e cantos</h2>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(min(100%, 380px), 1fr));gap:10px">
+      <div style="background:#FFFDF8;border-radius:28px;padding:28px;display:flex;flex-direction:column;gap:12px">
+        <span style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px">Escala de espaço · base 4</span>
+        <span style="display:flex;align-items:center;gap:14px;font-family:'Geist Mono',monospace;font-size:12px"><span style="width:40px">8</span><span style="height:14px;width:8px;background:#FF5B1F;border-radius:3px"></span></span>
+        <span style="display:flex;align-items:center;gap:14px;font-family:'Geist Mono',monospace;font-size:12px"><span style="width:40px">12</span><span style="height:14px;width:12px;background:#FF72B6;border-radius:3px"></span>gap entre blocos</span>
+        <span style="display:flex;align-items:center;gap:14px;font-family:'Geist Mono',monospace;font-size:12px"><span style="width:40px">24</span><span style="height:14px;width:24px;background:#FFCC1A;border-radius:3px"></span>respiro interno</span>
+        <span style="display:flex;align-items:center;gap:14px;font-family:'Geist Mono',monospace;font-size:12px"><span style="width:40px">48</span><span style="height:14px;width:48px;background:#4CB4FF;border-radius:3px"></span></span>
+        <span style="display:flex;align-items:center;gap:14px;font-family:'Geist Mono',monospace;font-size:12px"><span style="width:40px">96</span><span style="height:14px;width:96px;background:#157A45;border-radius:3px"></span>entre seções</span>
+      </div>
+      <div style="background:#FFFDF8;border-radius:28px;padding:28px;display:flex;flex-direction:column;gap:18px">
+        <span style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase">Cantos</span>
+        <div style="display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));gap:10px;align-items:end">
+          <span style="display:flex;flex-direction:column;gap:8px;font-family:'Geist Mono',monospace;font-size:11px"><span style="aspect-ratio:1;background:#0D0B33;border-radius:0"></span>0 · faixas</span>
+          <span style="display:flex;flex-direction:column;gap:8px;font-family:'Geist Mono',monospace;font-size:11px"><span style="aspect-ratio:1;background:#0D0B33;border-radius:18px"></span>18 · peças</span>
+          <span style="display:flex;flex-direction:column;gap:8px;font-family:'Geist Mono',monospace;font-size:11px"><span style="aspect-ratio:1;background:#0D0B33;border-radius:28px"></span>28 · cards</span>
+          <span style="display:flex;flex-direction:column;gap:8px;font-family:'Geist Mono',monospace;font-size:11px"><span style="aspect-ratio:1;background:#0D0B33;border-radius:999px"></span>999 · pílulas</span>
+        </div>
+        <span style="font-size:14px;line-height:1.5">Linhas divisórias: 1,5px em tinta. Contornos só em botões secundários e etiquetas vazadas.</span>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(min(100%, 380px), 1fr));gap:10px;margin-top:10px">
+      <div style="background:#157A45;color:#FFFDF8;border-radius:28px;padding:28px;display:flex;flex-direction:column;gap:12px">
+        <strong style="font-size:26px;font-weight:800;letter-spacing:-.03em">Faça</strong>
+        <span style="font-size:16px;line-height:1.5;border-top:1.5px solid rgba(255,253,248,.35);padding-top:10px">Uma cor viva dominante por bloco, com tinta por cima.</span>
+        <span style="font-size:16px;line-height:1.5;border-top:1.5px solid rgba(255,253,248,.35);padding-top:10px">Números grandes primeiro, explicação curta depois.</span>
+        <span style="font-size:16px;line-height:1.5;border-top:1.5px solid rgba(255,253,248,.35);padding-top:10px">Formas nas bordas do layout, nunca atrás de texto.</span>
+      </div>
+      <div style="background:#FF5B1F;color:#0D0B33;border-radius:28px;padding:28px;display:flex;flex-direction:column;gap:12px">
+        <strong style="font-size:26px;font-weight:800;letter-spacing:-.03em">Evite</strong>
+        <span style="font-size:16px;line-height:1.5;border-top:1.5px solid rgba(13,11,51,.3);padding-top:10px">Degradês, sombras borradas e brilho neon.</span>
+        <span style="font-size:16px;line-height:1.5;border-top:1.5px solid rgba(13,11,51,.3);padding-top:10px">Texto em cinza claro sobre cor. Use tinta ou branco puro.</span>
+        <span style="font-size:16px;line-height:1.5;border-top:1.5px solid rgba(13,11,51,.3);padding-top:10px">Mais de três formas ou duas animações na mesma tela.</span>
+      </div>
+    </div>
+  </section>
+
+  <footer style="margin-top:clamp(56px, 7vw, 96px);border-top:1.5px solid #0D0B33;display:grid;grid-template-columns:repeat(auto-fit, minmax(min(100%, 300px), 1fr))">
+    <div style="padding:28px clamp(16px, 3vw, 40px);display:flex;flex-direction:column;gap:8px;border-right:1.5px solid #0D0B33">
+      <span style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase">Lembrete</span>
+      <strong style="font-size:28px;font-weight:800;letter-spacing:-.035em;line-height:1.05">Se a pessoa não entendeu em cinco segundos, simplifique.</strong>
+    </div>
+    <div style="background:#FFCC1A;padding:28px clamp(16px, 3vw, 40px);display:flex;align-items:center;justify-content:space-between;gap:20px">
+      <span style="display:flex;flex-direction:column;gap:6px"><strong style="font-size:22px;font-weight:800;letter-spacing:-.03em">Glenis Menezes</strong><span style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase">Style guide v1.0 · 2026</span></span>
+      <span style="width:72px;height:64px;flex:0 0 auto;background:#0D0B33;border-radius:999px 999px 12px 12px;display:flex;align-items:center;justify-content:center;gap:10%;padding-top:10%"><span style="width:30%;aspect-ratio:1;border-radius:50%;background:#FFFDF8;display:grid;place-items:center"><span style="width:50%;aspect-ratio:1;border-radius:50%;background:#0D0B33;transform:translate(calc(var(--ex, 0) * 4px), calc(var(--ey, 0) * 4px))"></span></span><span style="width:30%;aspect-ratio:1;border-radius:50%;background:#FFFDF8;display:grid;place-items:center"><span style="width:50%;aspect-ratio:1;border-radius:50%;background:#0D0B33;transform:translate(calc(var(--ex, 0) * 4px), calc(var(--ey, 0) * 4px))"></span></span></span>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { copied: '' };
+  rootRef = React.createRef();
+  componentDidMount() {
+    this.onMove = e => {
+      const r = this.rootRef.current; if (!r) return;
+      const x = (e.clientX / window.innerWidth) * 2 - 1, y = (e.clientY / window.innerHeight) * 2 - 1;
+      r.style.setProperty('--ex', x.toFixed(3)); r.style.setProperty('--ey', y.toFixed(3));
+    };
+    window.addEventListener('mousemove', this.onMove);
+  }
+  componentWillUnmount() { window.removeEventListener('mousemove', this.onMove); clearTimeout(this.t); }
+  renderVals() {
+    const C = [
+      { name: 'Papel', hex: '#F4EEE1', role: 'Fundo', ink: '#0D0B33', ring: 'rgba(13,11,51,.18)' },
+      { name: 'Tinta', hex: '#0D0B33', role: 'Texto', ink: '#F4EEE1', ring: 'transparent' },
+      { name: 'Amarelo', hex: '#FFCC1A', role: 'Destaque', ink: '#0D0B33', ring: 'transparent' },
+      { name: 'Rosa', hex: '#FF72B6', role: 'Destaque', ink: '#0D0B33', ring: 'transparent' },
+      { name: 'Laranja', hex: '#FF5B1F', role: 'Alerta e antes', ink: '#0D0B33', ring: 'transparent' },
+      { name: 'Azul', hex: '#2357FF', role: 'Links e B2B', ink: '#FFFDF8', ring: 'transparent' },
+      { name: 'Céu', hex: '#4CB4FF', role: 'Apoio', ink: '#0D0B33', ring: 'transparent' },
+      { name: 'Verde', hex: '#157A45', role: 'Resultado', ink: '#FFFDF8', ring: 'transparent' }
+    ];
+    return {
+      rootRef: this.rootRef,
+      swatches: C.map(c => ({ ...c, state: this.state.copied === c.hex ? 'Copiado' : 'Copiar',
+        copy: () => { try { navigator.clipboard.writeText(c.hex); } catch (e) {} this.setState({ copied: c.hex }); clearTimeout(this.t); this.t = setTimeout(() => this.setState({ copied: '' }), 1400); } }))
+    };
+  }
+}
+</script>
+</body>
+</html>
