@@ -3,6 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glenis Menezes · Product Designer</title>
+<meta name="description" content="Fluxos densos, cheios de regra, que precisam parecer simples. Veja os cases.">
+<meta property="og:title" content="Glenis Menezes · Product Designer">
+<meta property="og:description" content="Fluxos densos, cheios de regra, que precisam parecer simples. Veja os cases.">
+<meta property="og:url" content="https://portfolio.uxgleniszmenezes.workers.dev/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://portfolio.uxgleniszmenezes.workers.dev/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
 <script src="./support.js"></script>
 </head>
 <body>
@@ -37,6 +45,10 @@ a:hover{color:inherit}
 @keyframes blobC{0%,100%{transform:translate(0,0) scale(1)}40%{transform:translate(10vw,-12vh) scale(.85)}75%{transform:translate(-8vw,6vh) scale(1.1)}}
 @media (prefers-reduced-motion: reduce){[data-blob]{animation:none!important}}
 @media (prefers-reduced-motion: reduce){[data-ckf]{animation:none!important}}
+@keyframes heroFloat{from{transform:translateY(0)}to{transform:translateY(-16px)}}
+:root{--grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .32 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+[data-hero-cta]:focus-visible{outline:3px solid #FFFFFF;outline-offset:4px}
+@media (prefers-reduced-motion: reduce){[data-float]{animation:none!important}}
 @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 </style>
 <script src="./image-slot.js"></script>
@@ -2494,6 +2506,7 @@ class Component extends DCLogic {
     window.removeEventListener('scroll', this.onScroll);
     window.removeEventListener('resize', this.onResize);
     clearInterval(this.timer);
+    clearInterval(this.heroT);
     if (this.io) this.io.disconnect();
     if (this.ro) this.ro.disconnect();
     if (this.heroIO) this.heroIO.disconnect();
@@ -2707,6 +2720,8 @@ class Component extends DCLogic {
       isDesktop: s.w >= 980,
       logo: this._logo || (this._logo = h('span', { 'aria-hidden': true, style: { display: 'inline-flex', alignItems: 'center', gap: '.22em', fontWeight: 800, letterSpacing: '-.035em', lineHeight: 1, whiteSpace: 'nowrap' } },
         h('span', null, 'Glenis Menezes'))),
+      heroCols: s.w >= 900 ? 'minmax(0, 1.1fr) minmax(0, .9fr)' : 'minmax(0, 1fr)', heroPad: s.w >= 900 ? '32px 48px 0' : '24px 24px 0', heroRowGap: s.w >= 900 ? '0' : '40px', heroTextPb: s.w >= 900 ? '64px' : '0', heroImgH: s.w >= 900 ? 'min(78vh, 720px)' : 'min(56vh, 360px)', heroImgJustify: s.w >= 900 ? 'end' : 'center', heroDecoD: s.w >= 900 ? 'block' : 'none',
+      heroLine: (() => { const L = ['Do discovery ao delivery.', 'Pagamentos e operação, sem susto.', 'B2B, B2C e tudo no meio.', 'Com IA onde faz sentido.', 'Regra pesada, tela leve.']; const k = (s.heroI || 0) % L.length; return React.createElement('span', { 'aria-hidden': true, style: { display: 'grid', minHeight: '1.25em' } }, L.map((t, i) => React.createElement('span', { key: i, style: { gridArea: '1 / 1', whiteSpace: 'nowrap', opacity: i === k ? 1 : 0, transform: i === k ? 'none' : (i === (k - 1 + L.length) % L.length ? 'translateY(-8px)' : 'translateY(8px)'), transition: 'opacity .5s ease, transform .5s ease' } }, t))); })(),
       heroBlobs: this.heroBlobs || (this.heroBlobs = React.createElement('div', { 'data-blob': 1, style: { position: 'absolute', left: '50%', top: 'calc(4% - min(28vw, 340px))', width: 'min(56vw, 680px)', aspectRatio: '1', marginLeft: 'max(-28vw, -340px)', borderRadius: '50%', background: 'radial-gradient(closest-side, #C25CFF 0%, #B07CFF 30%, #FF72B6 58%, #FF8A5C 78%, transparent 100%)', filter: 'blur(90px)', opacity: .35, animation: 'glowDrift 5s ease-in-out infinite alternate' } })),
       isWide: s.w >= 1200, navLogo: s.route !== 'sobre' ? 'flex' : 'none', navBlur: s.route !== 'sobre' ? 'blur(16px)' : 'none', heroP: typeof window === 'undefined' || window.innerHeight >= 680,
       ...(() => {
